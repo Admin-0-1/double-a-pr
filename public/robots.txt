@@ -1,0 +1,6 @@
+# robots.txt for Shiko PR
+
+User-agent: *
+Allow: /
+
+Sitemap: https://shikopr.com/sitemap.xml

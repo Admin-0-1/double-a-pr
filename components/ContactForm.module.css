@@ -1,0 +1,26 @@
+.form { max-width: 700px; }
+.field { display: block; margin-bottom: 18px; }
+.field > span {
+  display: block;
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 6px;
+  color: var(--ink);
+}
+
+.input, .textarea, .select {
+  width: 100%;
+  padding: 11px 14px;
+  border: 1px solid var(--line-strong);
+  border-radius: 6px;
+  font-family: var(--sans);
+  font-size: 15px;
+  background: var(--field);
+  color: var(--ink);
+}
+.input:focus, .textarea:focus, .select:focus {
+  outline: 3px solid var(--focus);
+  outline-offset: 0;
+  border-color: var(--focus);
+}
+.textarea { min-height: 200px; resize: vertical; line-height: 1.6; }

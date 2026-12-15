@@ -1,0 +1,108 @@
+.wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 60vh;
+  padding: 24px var(--gutter);
+}
+
+.card {
+  width: 100%;
+  max-width: 420px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--paper);
+  padding: 32px;
+  box-shadow: 0 4px 20px -4px rgba(0,0,0,0.06);
+}
+
+.title {
+  font-family: var(--serif);
+  font-weight: 700;
+  font-size: 26px;
+  margin: 0 0 6px;
+  color: var(--ink);
+}
+
+.sub {
+  font-size: 14px;
+  color: var(--muted);
+  margin: 0 0 24px;
+}
+
+.field { display: block; margin-bottom: 16px; position: relative; }
+.field > span {
+  display: block;
+  font-size: 13.5px;
+  font-weight: 600;
+  margin-bottom: 6px;
+  color: var(--ink);
+}
+
+.input {
+  width: 100%;
+  padding: 10px 14px;
+  border: 1px solid var(--line-strong);
+  border-radius: 6px;
+  font-family: var(--sans);
+  font-size: 15px;
+  background: var(--field);
+  color: var(--ink);
+}
+.input:focus {
+  outline: 3px solid var(--focus);
+  outline-offset: 0;
+  border-color: var(--focus);
+}
+
+.togglePw {
+  position: absolute;
+  right: 10px;
+  top: 36px;
+  background: transparent;
+  border: none;
+  font-size: 16px;
+  cursor: pointer;
+  line-height: 0;
+  padding: 2px;
+}
+
+.remember {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13.5px;
+  color: var(--ink);
+  cursor: pointer;
+}
+.forgot {
+  font-size: 13.5px;
+  color: var(--brand-2);
+}
+.forgot:hover { text-decoration: underline; }
+
+.divider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 22px 0;
+  font-size: 12px;
+  color: var(--muted);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+.divider span { flex: 1; }
+.divider span:first-child, .divider span:last-child {
+  border-top: 1px solid var(--line);
+  padding-top: 9px;
+  flex: 1 1 0;
+}
+
+.noAccount {
+  margin: 0;
+  font-size: 14px;
+  color: var(--ink);
+}
+.noAccount a { color: var(--brand-2); font-weight: 600; }
+.noAccount a:hover { text-decoration: underline; }

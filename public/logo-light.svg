@@ -1,0 +1,6 @@
+<svg width="200" height="200" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+  <rect width="200" height="200" rx="32" fill="#ffffff"/>
+  <circle cx="100" cy="76" r="26" fill="#0f172a"/>
+  <path d="M74 120 L100 146 L126 120" stroke="#0f172a" strokeWidth="10" fill="none" strokeLinecap="round" strokeLinejoin="round"/>
+  <text x="100" y="178" fontFamily="Georgia, serif" fontSize="16" fontWeight="bold" fill="#0f172a" textAnchor="middle">SHIKO</text>
+</svg>
