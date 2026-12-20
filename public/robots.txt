@@ -1,6 +1,6 @@
-# robots.txt for Shiko PR
+# robots.txt for Double A Public Relations
 
 User-agent: *
 Allow: /
 
-Sitemap: https://shikopr.com/sitemap.xml
+Sitemap: https://doubleapr.com/sitemap.xml

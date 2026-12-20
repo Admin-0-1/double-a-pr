@@ -1,115 +1,137 @@
 'use server'
 
+import crypto from 'node:crypto'
 import { redirect } from 'next/navigation'
 import { revalidatePath } from 'next/cache'
 import { requireUser } from '@/lib/auth'
-import { createAdminClient } from '@/lib/supabase/server'
-import { slugify } from '@/lib/press_releases'
+import { dbGet, dbRun, dbTransaction } from '@/lib/db'
+import { uniqueSlug } from '@/lib/blogs'
 
-export async function createReleaseAction(prevState, formData) {
+const VALID_STATUSES = ['draft', 'pending', 'published', 'rejected']
+
+export async function createBlogAction(prevState, formData) {
   const { profile } = await requireUser('/dashboard')
-  const admin = createAdminClient()
 
   const title = String(formData.get('title') || '').trim()
-  const category = String(formData.get('category') || 'press-release')
-  const status = String(formData.get('status') || 'draft')
+  const category = String(formData.get('category') || 'blog')
   const excerpt = String(formData.get('excerpt') || '').trim()
   const content = String(formData.get('content') || '').trim()
-  const cover_url = String(formData.get('cover_url') || '').trim() || null
+  const coverUrl = String(formData.get('cover_url') || '').trim() || null
   const intent = String(formData.get('intent') || 'draft')
+  const statusInput = String(formData.get('status') || 'draft')
 
   if (!title) return { error: 'Enter a headline.' }
-  if (!content) return { error: 'Enter the release body.' }
+  if (!content) return { error: 'Enter the blog body.' }
 
-  // Only admins may publish directly; authors submit as draft or pending.
-  let finalStatus = status
-  if (profile.role !== 'admin' && intent === 'published') {
-    finalStatus = 'pending'
-  } else if (intent === 'published' && profile.role === 'admin') {
-    finalStatus = 'published'
+  let finalStatus = VALID_STATUSES.includes(statusInput) ? statusInput : 'draft'
+  if (profile.role === 'admin') {
+    if (intent === 'published') finalStatus = 'published'
+    else if (intent === 'pending') finalStatus = 'pending'
+  } else {
+    // Authors may only save drafts or submit for review.
+    finalStatus = intent === 'pending' ? 'pending' : 'draft'
   }
 
-  const slug = slugify(title)
-  const { data, error } = await admin
-    .from('press_releases')
-    .insert({
-      author_id: profile.id,
-      author_name: profile.full_name || profile.email,
-      title,
-      slug,
-      excerpt,
-      content,
-      cover_image_url: cover_url,
-      category,
-      status: finalStatus,
-      ...(finalStatus === 'published' ? { published_at: new Date().toISOString() } : {}),
-    })
-    .select('id, slug')
-    .single()
-
-  if (error) return { error: `Could not save release: ${error.message}` }
+  const now = new Date().toISOString()
+  const saved = await dbTransaction((db) => {
+    const id = crypto.randomUUID()
+    const slug = uniqueSlug(db, title)
+    db.run(
+      `INSERT INTO blogs
+        (id, author_id, author_name, title, slug, excerpt, content, cover_image_url, category, status, published_at, created_at, updated_at)
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+      [
+        id,
+        profile.id,
+        profile.full_name || profile.email,
+        title,
+        slug,
+        excerpt,
+        content,
+        coverUrl,
+        category,
+        finalStatus,
+        finalStatus === 'published' ? now : null,
+        now,
+        now,
+      ]
+    )
+    return { id, slug }
+  })
 
   revalidatePath('/', 'layout')
-  revalidatePath('/press-releases', 'layout')
-  redirect(`/dashboard/press-releases/${data.id}?ok=Release ${finalStatus === 'published' ? 'published' : 'saved'}.`)
+  revalidatePath('/blogs', 'layout')
+  redirect(
+    `/dashboard/blogs/${saved.id}?ok=Blog ${finalStatus === 'published' ? 'published' : 'saved'}.`
+  )
 }
 
-export async function updateReleaseAction(prevState, formData) {
-  await requireUser('/dashboard')
-  const admin = createAdminClient()
+export async function updateBlogAction(prevState, formData) {
+  const { profile } = await requireUser('/dashboard')
 
   const id = String(formData.get('id') || '')
   const title = String(formData.get('title') || '').trim()
-  const category = String(formData.get('category') || 'press-release')
-  const status = String(formData.get('status') || 'draft')
+  const category = String(formData.get('category') || 'blog')
   const excerpt = String(formData.get('excerpt') || '').trim()
   const content = String(formData.get('content') || '').trim()
-  const cover_url = String(formData.get('cover_url') || '').trim() || null
+  const coverUrl = String(formData.get('cover_url') || '').trim() || null
   const intent = String(formData.get('intent') || 'draft')
+  const statusInput = String(formData.get('status') || '')
 
   if (!title) return { error: 'Enter a headline.' }
-  if (!content) return { error: 'Enter the release body.' }
+  if (!content) return { error: 'Enter the blog body.' }
 
-  const { data: existing } = await admin
-    .from('press_releases')
-    .select('author_id, status, slug')
-    .eq('id', id)
-    .maybeSingle()
-  if (!existing) return { error: 'Release not found.' }
+  const existing = await dbGet(
+    'SELECT id, author_id, status, slug, published_at FROM blogs WHERE id = ?',
+    [id]
+  )
+  if (!existing) return { error: 'Blog not found.' }
+  if (existing.author_id !== profile.id && profile.role !== 'admin') {
+    return { error: 'You can only edit your own blogs.' }
+  }
 
-  const { data, error } = await admin
-    .from('press_releases')
-    .update({
-      title,
-      slug: slugify(title),
-      excerpt,
-      content,
-      cover_image_url: cover_url,
-      category,
-      status: intent === 'published' ? 'published' : status,
-      ...(intent === 'published' && existing.status !== 'published' ? { published_at: new Date().toISOString() } : {}),
-    })
-    .eq('id', id)
-    .select('id, slug')
-    .single()
+  let finalStatus = existing.status
+  if (profile.role === 'admin') {
+    const requested = VALID_STATUSES.includes(statusInput) ? statusInput : existing.status
+    if (intent === 'published') finalStatus = 'published'
+    else if (intent === 'pending') finalStatus = 'pending'
+    else finalStatus = requested
+  } else if (intent === 'pending') {
+    finalStatus = 'pending'
+  } else if (intent === 'draft' && existing.status !== 'published') {
+    finalStatus = 'draft'
+  }
 
-  if (error) return { error: `Could not update release: ${error.message}` }
+  const now = new Date().toISOString()
+  const publishedAt =
+    finalStatus === 'published' ? existing.published_at || now : existing.published_at
+
+  await dbRun(
+    `UPDATE blogs
+     SET title = ?, excerpt = ?, content = ?, cover_image_url = ?, category = ?, status = ?, published_at = ?, updated_at = ?
+     WHERE id = ?`,
+    [title, excerpt, content, coverUrl, category, finalStatus, publishedAt, now, id]
+  )
 
   revalidatePath('/', 'layout')
-  revalidatePath('/press-releases', 'layout')
-  revalidatePath(`/press-releases/${data.slug}`)
-  redirect(`/dashboard/press-releases/${data.id}?ok=Release updated.`)
+  revalidatePath('/blogs', 'layout')
+  revalidatePath(`/blogs/${existing.slug}`)
+  redirect(`/dashboard/blogs/${id}?ok=Blog updated.`)
 }
 
-export async function deleteReleaseAction(formData) {
-  await requireUser('/dashboard')
-  const admin = createAdminClient()
+export async function deleteBlogAction(formData) {
+  const { profile } = await requireUser('/dashboard')
 
   const id = String(formData.get('id') || '')
-  const { error } = await admin.from('press_releases').delete().eq('id', id)
-  if (error) redirect(`/dashboard/press-releases?error=${encodeURIComponent(error.message)}`)
+  const existing = await dbGet('SELECT author_id, slug FROM blogs WHERE id = ?', [id])
+  if (!existing) redirect('/dashboard/blogs?error=Blog%20not%20found.')
+  if (existing.author_id !== profile.id && profile.role !== 'admin') {
+    redirect('/dashboard/blogs?error=You%20can%20only%20delete%20your%20own%20blogs.')
+  }
+
+  await dbRun('DELETE FROM blogs WHERE id = ?', [id])
 
   revalidatePath('/', 'layout')
-  revalidatePath('/press-releases', 'layout')
-  redirect('/dashboard/press-releases?ok=Release deleted.')
+  revalidatePath('/blogs', 'layout')
+  redirect('/dashboard/blogs?ok=Blog deleted.')
 }

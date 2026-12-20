@@ -2,168 +2,117 @@
 
 import { useEffect, useRef, useState } from 'react'
 import Link from 'next/link'
-import { usePathname, useRouter } from 'next/navigation'
-import { createClient } from '@/lib/supabase/client'
-import { CATEGORIES, SITE_NAME, SITE_TAGLINE } from '@/lib/site'
-import ThemeToggle from '@/components/ThemeToggle'
-import styles from './Header.module.css'
+import { usePathname } from 'next/navigation'
+import { signOutAction } from '@/lib/auth-actions'
+import { SITE_NAME } from '@/lib/site'
 
-const SECTIONS = [
-  { slug: 'home', label: 'Home', href: '/' },
-  { slug: 'about', label: 'About', href: '/about' },
-  { slug: 'press-release', label: 'Press Releases', href: '/press-releases' },
-  { slug: 'clients', label: 'Clients', href: '/clients' },
-  { slug: 'contact', label: 'Contact', href: '/contact' },
+const NAV_ITEMS = [
+  { href: '/', label: 'Home' },
+  { href: '/about', label: 'About Us' },
+  { href: '/services', label: 'Our Services' },
+  { href: '/blogs', label: 'Blogs' },
+  { href: '/contact', label: 'Contact' },
 ]
 
 export default function Header() {
   const pathname = usePathname()
-  const router = useRouter()
-  const [profile, setProfile] = useState(null) // null = loading, false = signed out
+  const [profile, setProfile] = useState(null)
   const [menuOpen, setMenuOpen] = useState(false)
-  const [userOpen, setUserOpen] = useState(false)
-  const userRef = useRef(null)
+  const [scrolled, setScrolled] = useState(false)
+  const menuRef = useRef(null)
 
   useEffect(() => {
-    const supabase = createClient()
+    const onScroll = () => setScrolled(window.scrollY > 20)
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
+  }, [])
+
+  useEffect(() => {
     let active = true
-
-    async function load() {
-      try {
-        const { data: { user } } = await supabase.auth.getUser()
+    fetch('/api/session', { cache: 'no-store' })
+      .then((res) => (res.ok ? res.json() : { profile: null }))
+      .then((data) => {
         if (!active) return
-        if (!user) { setProfile(false); return }
-        const { data } = await supabase.from('profiles').select('full_name, role').eq('id', user.id).maybeSingle()
-        if (!active) return
-        setProfile(data ? { full_name: data.full_name, role: data.role } : { full_name: user.email, role: 'author' })
-      } catch {
+        setProfile(data.profile ? { full_name: data.profile.full_name, role: data.profile.role } : false)
+      })
+      .catch(() => {
         if (active) setProfile(false)
-      }
+      })
+    return () => {
+      active = false
     }
-    load()
-
-    const { data: sub } = supabase.auth.onAuthStateChange((event) => {
-      if (event === 'SIGNED_OUT') setProfile(false)
-      if (event === 'SIGNED_IN') load()
-    })
-    return () => { active = false; sub.subscription.unsubscribe() }
+    // Only check once per full page load, not on every client navigation.
   }, [])
 
   useEffect(() => {
     function onDocClick(e) {
-      if (userRef.current && !userRef.current.contains(e.target)) setUserOpen(false)
+      if (menuRef.current && !menuRef.current.contains(e.target)) setMenuOpen(false)
     }
     document.addEventListener('click', onDocClick)
     return () => document.removeEventListener('click', onDocClick)
   }, [])
 
-  function closeMenus() {
+  useEffect(() => {
     setMenuOpen(false)
-    setUserOpen(false)
-  }
+  }, [pathname])
 
-  async function signOut() {
-    const supabase = createClient()
-    await supabase.auth.signOut({ scope: 'local' })
-    setProfile(false)
-    router.push('/login')
-    router.refresh()
-  }
+  function closeMenu() { setMenuOpen(false) }
 
   const firstName = profile ? (profile.full_name || '').split(' ')[0] || 'Account' : ''
-  const active = SECTIONS.find(s => s.href === '/' ? pathname === '/' : pathname.startsWith(s.href))
 
   return (
-    <header className={styles.header}>
-      <div className={styles.masthead}>
-        <div className={styles.bar}>
-          <div className={styles.left}>
-            <button
-              type="button"
-              className={styles.iconBtn}
-              aria-expanded={menuOpen}
-              aria-label={menuOpen ? 'Close menu' : 'Open menu'}
-              onClick={() => setMenuOpen((v) => !v)}
+    <header className={`header ${scrolled ? 'scrolled' : ''}`} role="banner" ref={menuRef}>
+      <div className="header-inner">
+        <Link href="/" className="logo" aria-label={`${SITE_NAME} home`}>
+          <img src="/logo.svg" alt={SITE_NAME} width="36" height="36" />
+          <span>{SITE_NAME}</span>
+        </Link>
+
+        <nav id="main-nav" className={`nav ${menuOpen ? 'open' : ''}`} role="navigation" aria-label="Main navigation">
+          {NAV_ITEMS.map((item) => (
+            <Link
+              key={item.href}
+              href={item.href}
+              className={`nav-link ${pathname === item.href || (item.href !== '/' && pathname.startsWith(item.href)) ? 'active' : ''}`}
+              onClick={closeMenu}
             >
-              <svg width="22" height="16" viewBox="0 0 22 16" aria-hidden="true">
-                <rect width="22" height="2.4" rx="1.2" fill="currentColor" />
-                <rect y="6.8" width="22" height="2.4" rx="1.2" fill="currentColor" />
-                <rect y="13.6" width="22" height="2.4" rx="1.2" fill="currentColor" />
-              </svg>
-            </button>
-            <Link href="/" className={styles.iconBtn} aria-label="Search">
-              <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true">
-                <circle cx="8.5" cy="8.5" r="6" fill="none" stroke="currentColor" strokeWidth="2.4" />
-                <line x1="13.2" y1="13.2" x2="18.4" y2="18.4" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" />
-              </svg>
+              {item.label}
             </Link>
-          </div>
-
-          <Link href="/" className={styles.brandWrap} aria-label={`${SITE_NAME} home`}>
-            <div className={styles.brandText}>
-              <div className={styles.brandName}>{SITE_NAME}</div>
-              <div className={styles.brandDesc}>{SITE_TAGLINE}</div>
-            </div>
-          </Link>
-
-          <div className={styles.auth}>
-            <ThemeToggle />
-            {profile === null ? (
-              <span className={styles.authLoading} aria-hidden="true" />
-            ) : profile === false ? (
-              <Link href="/login" className={`${styles.signBtn}`}>Sign in</Link>
-            ) : (
-              <div className={styles.userWrap} ref={userRef}>
-                <button
-                  type="button"
-                  className={styles.userBtn}
-                  aria-expanded={userOpen}
-                  onClick={() => setUserOpen((v) => !v)}
-                >
-                  <span className={styles.avatar}>{firstName.charAt(0).toUpperCase()}</span>
-                  <span className={styles.userName}>{firstName}</span>
-                  <svg width="10" height="6" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" /></svg>
-                </button>
-                {userOpen && (
-                  <div className={styles.userMenu}>
-                    <div className={styles.userMenuHead}>
-                      <strong>{profile.full_name || 'Your account'}</strong>
-                    </div>
-                    <Link href="/dashboard" onClick={closeMenus}>Dashboard</Link>
-                    {profile.role === 'admin' && <Link href="/admin" onClick={closeMenus}>Admin panel</Link>}
-                    <Link href="/dashboard/settings" onClick={closeMenus}>Settings</Link>
-                    <button type="button" onClick={signOut}>Sign out</button>
-                  </div>
-                )}
-              </div>
-            )}
-          </div>
-        </div>
-      </div>
-
-      <nav className={styles.nav} aria-label="Sections">
-        <div className={styles.navInner}>
-          {SECTIONS.map((s) => {
-            const isActive = s.href === '/' ? pathname === '/' : pathname.startsWith(s.href)
-            return (
-              <Link key={s.slug} href={s.href} className={isActive ? styles.navActive : undefined}>
-                {s.label}
-              </Link>
-            )
-          })}
-        </div>
-      </nav>
-
-      {menuOpen && (
-        <div className={styles.mobileMenu}>
-          {SECTIONS.map((s) => (
-            <Link key={s.slug} href={s.href} onClick={closeMenus}>{s.label}</Link>
           ))}
-          <Link href="/search" onClick={closeMenus}>Search</Link>
-          <Link href="/dashboard" onClick={closeMenus}>Dashboard</Link>
-          {profile?.role === 'admin' && <Link href="/admin" onClick={closeMenus}>Admin panel</Link>}
-        </div>
-      )}
+          {profile === false && (
+            <Link href="/login" className="btn btn-primary nav-cta">Sign In</Link>
+          )}
+          {profile && (
+            <div className="nav-user">
+              <span className="nav-user-name">{firstName}</span>
+              <Link href="/dashboard" className="btn btn-secondary">Dashboard</Link>
+              <form action={signOutAction}>
+                <button type="submit" className="btn btn-ghost" aria-label="Sign out">
+                  <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                    <path d="M15 10H5M12 7l-3 3 3 3"/>
+                  </svg>
+                </button>
+              </form>
+            </div>
+          )}
+        </nav>
+
+        <button
+          className="mobile-menu-btn"
+          onClick={() => setMenuOpen(!menuOpen)}
+          aria-expanded={menuOpen}
+          aria-label={menuOpen ? 'Close menu' : 'Open menu'}
+          aria-controls="main-nav"
+        >
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            {menuOpen ? (
+              <path d="M6 18L18 6M6 6l12 12"/>
+            ) : (
+              <path d="M3 12h18M3 6h18M3 18h18"/>
+            )}
+          </svg>
+        </button>
+      </div>
     </header>
   )
 }

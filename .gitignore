@@ -26,6 +26,5 @@ yarn-error.log*
 *.swo
 .DS_Store
 
-# Supabase local
-supabase/.temp/
-supabase/seed_data/
+# Local embedded database
+.data/

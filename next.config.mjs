@@ -1,5 +1,12 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  // The embedded database uses sql.js (WebAssembly) and Netlify Blobs.
+  // Keep them as native server dependencies so the wasm binary is loaded at runtime.
+  serverExternalPackages: ['sql.js', '@netlify/blobs'],
+  outputFileTracingIncludes: {
+    '/*': ['./node_modules/sql.js/dist/sql-wasm.wasm'],
+  },
+
   // ISR-friendly caching: public pages use per-route `revalidate`; auth areas
   // use `force-dynamic`. cacheComponents=false keeps the build compatible with
   // the SSR patterns used below.
@@ -12,11 +19,7 @@ const nextConfig = {
     remotePatterns: [
       {
         protocol: 'https',
-        hostname: 'images.ctfassets.net', // Cloudinary-style / Supabase storage
-      },
-      {
-        protocol: 'https',
-        hostname: '*.supabase.co',
+        hostname: 'images.ctfassets.net',
       },
       {
         protocol: 'https',
@@ -31,6 +34,20 @@ const nextConfig = {
 
   // Compress responses to reduce bandwidth (Netlify bandwidth credits).
   compress: true,
+
+  // Old press-release URLs now point to the blogs section.
+  async redirects() {
+    return [
+      { source: '/press-releases', destination: '/blogs', permanent: true },
+      { source: '/press-releases/:path*', destination: '/blogs/:path*', permanent: true },
+      { source: '/category/press-release', destination: '/category/blog', permanent: true },
+      { source: '/dashboard/press-releases', destination: '/dashboard/blogs', permanent: true },
+      { source: '/dashboard/press-releases/:path*', destination: '/dashboard/blogs/:path*', permanent: true },
+      { source: '/portfolio', destination: '/services', permanent: true },
+      { source: '/portfolio/:path*', destination: '/services', permanent: true },
+      { source: '/clients', destination: '/about', permanent: true },
+    ]
+  },
 
   // Reduce client-side JS: no unused polyfills.
   experimental: {

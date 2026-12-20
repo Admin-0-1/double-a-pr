@@ -1,8 +1,9 @@
-import LoginForm from '@/components/LoginForm'
+import SignInForm from '@/components/SignInForm'
 
-export const metadata = { title: 'Sign in — Shiko PR' }
+export const metadata = { title: 'Sign in — Double A PR' }
 export const dynamic = 'force-dynamic'
 
-export default function LoginPage({ searchParams }) {
-  return <LoginForm next={searchParams.next} />
+export default async function LoginPage({ searchParams }) {
+  const params = await searchParams
+  return <SignInForm next={params.next} />
 }

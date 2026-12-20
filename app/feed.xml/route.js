@@ -1,16 +1,14 @@
-import { createPublicClient } from '@/lib/supabase/server'
-import { getLatest } from '@/lib/press_releases'
+import { getLatest } from '@/lib/blogs'
 import { siteUrl, absUrl } from '@/lib/site'
 
 export const revalidate = 3600
 export const dynamic = 'force-dynamic'
 
 export async function GET() {
-  const supabase = createPublicClient()
-  const releases = await getLatest(supabase, { limit: 50 })
+  const blogs = await getLatest({ limit: 50 })
   const base = siteUrl()
 
-  const itemsXml = releases
+  const itemsXml = blogs
     .map((r) => {
       const image = absUrl(r.cover_image_url)
       const content = (r.content || '')
@@ -20,8 +18,8 @@ export async function GET() {
       return `
     <item>
       <title><![CDATA[${r.title}]]></title>
-      <link>${base}/press-releases/${r.slug}</link>
-      <guid isPermaLink="false">${base}/press-releases/${r.slug}</guid>
+      <link>${base}/blogs/${r.slug}</link>
+      <guid isPermaLink="false">${base}/blogs/${r.slug}</guid>
       <pubDate>${new Date(r.published_at || r.created_at).toUTCString()}</pubDate>
       <dc:creator><![CDATA[${r.author_name}]]></dc:creator>
       <description><![CDATA[${r.excerpt}]]></description>
@@ -36,9 +34,9 @@ export async function GET() {
      xmlns:content="http://purl.org/rss/1.0/modules/content/"
      xmlns:dc="http://purl.org/dc/elements/1.1/">
   <channel>
-    <title>Shiko PR — Press Releases</title>
+    <title>Double A Public Relations — Blogs</title>
     <link>${base}</link>
-    <description>Latest press releases and announcements from Shiko PR and our clients.</description>
+    <description>Latest stories, guides, and updates from Double A Public Relations and our clients.</description>
     <lastBuildDate>${new Date().toUTCString()}</lastBuildDate>
     <language>en-KE</language>
     ${itemsXml}

@@ -1,26 +1,29 @@
 import './globals.css'
-import Header from '@/components/Header'
-import Footer from '@/components/Footer'
-import { SITE_NAME, SITE_DESCRIPTION, siteUrl } from '@/lib/site'
+import SiteChrome from '@/components/SiteChrome'
+import {
+  SITE_NAME,
+  SITE_TAGLINE,
+  SITE_EMAIL,
+  SITE_PHONE,
+  SITE_LOCATION,
+  SITE_LINKEDIN,
+  siteUrl,
+} from '@/lib/site'
 
 export const metadata = {
   metadataBase: new URL(siteUrl()),
   title: {
-    default: `${SITE_NAME} — Strategic PR for Kenyan Brands`,
+    default: `${SITE_NAME} — ${SITE_TAGLINE}`,
     template: `%s | ${SITE_NAME}`,
   },
-  description: SITE_DESCRIPTION,
+  description: 'Boutique strategic communications and public relations consultancy in Nairobi, Kenya. Strategic communications, public relations, media relations, digital communications and media production.',
   keywords: [
-    'public relations kenya', 'PR agency nairobi', 'press release kenya',
-    'media relations kenya', 'shiko pr', 'kenya pr firm', 'brand communications kenya',
+    'public relations kenya', 'PR agency nairobi', 'strategic communications kenya',
+    'media relations kenya', 'double a public relations', 'communications consultancy nairobi',
+    'digital communications kenya', 'crisis communication kenya', 'media production kenya',
   ],
   applicationName: SITE_NAME,
-  robots: {
-    index: true,
-    follow: true,
-    'max-image-preview': 'large',
-    'max-snippet': -1,
-  },
+  robots: { index: true, follow: true, 'max-image-preview': 'large', 'max-snippet': -1 },
   openGraph: {
     siteName: SITE_NAME,
     type: 'website',
@@ -30,9 +33,7 @@ export const metadata = {
   twitter: { card: 'summary_large_image' },
 }
 
-export const viewport = {
-  themeColor: '#0f172a',
-}
+export const viewport = { themeColor: '#0E211B' }
 
 const schemaJsonLd = {
   '@context': 'https://schema.org',
@@ -42,41 +43,34 @@ const schemaJsonLd = {
       name: SITE_NAME,
       url: siteUrl(),
       logo: { '@type': 'ImageObject', url: `${siteUrl()}/logo.svg` },
-      description: SITE_DESCRIPTION,
+      description: 'Boutique strategic communications and public relations consultancy in Nairobi, Kenya.',
+      email: SITE_EMAIL,
+      telephone: '+254726134512',
+      address: { '@type': 'PostalAddress', addressLocality: 'Nairobi', addressCountry: 'KE' },
+      sameAs: [SITE_LINKEDIN],
     },
     {
       '@type': 'WebSite',
       name: SITE_NAME,
       url: siteUrl(),
-      description: SITE_DESCRIPTION,
-      inLanguage: 'en-KE',
-      publisher: { '@type': 'Organization', name: SITE_NAME, url: siteUrl() },
-      potentialAction: {
-        '@type': 'SearchAction',
-        target: {
-          '@type': 'EntryPoint',
-          urlTemplate: `${siteUrl()}/search?q={search_term_string}`,
-        },
-        'query-input': 'required name=search_term_string',
-      },
     },
   ],
 }
 
-const themeInit = `(function(){try{var t=localStorage.getItem('theme');if(t!=='light'&&t!=='dark')t='light';document.documentElement.dataset.theme=t}catch(e){document.documentElement.dataset.theme='light'}})()`
+const themeInit = `(function(){try{var t=localStorage.getItem('theme');if(t==='dark')document.documentElement.dataset.theme='dark'}catch(e){}})()`
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en-KE">
+    <html lang="en-KE" data-theme="light">
+      <head>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,500;1,9..144,600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+      </head>
       <body>
         <script dangerouslySetInnerHTML={{ __html: themeInit }} />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(schemaJsonLd) }}
-        />
-        <Header />
-        <main>{children}</main>
-        <Footer />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schemaJsonLd) }} />
+        <SiteChrome>{children}</SiteChrome>
       </body>
     </html>
   )

@@ -1,6 +1,5 @@
 'use client'
 
-import { useState } from 'react'
 import { useActionState } from 'react'
 import { submitInquiryAction } from '@/lib/inquiry-actions'
 import styles from './ContactForm.module.css'
@@ -17,11 +16,6 @@ export default function ContactForm() {
         <div className="alert alertSuccess" role="status">{state.success}</div>
       )}
 
-      <h2 className="sectionTitle" style={{ fontSize: 24 }}>Send us a message</h2>
-      <p style={{ color: 'var(--muted)', marginBottom: 22 }}>
-        Media inquiries, partnership proposals, and client questions. We respond within one business day.
-      </p>
-
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: 16 }}>
         <label className="field">
           <span>Full name</span>
@@ -35,12 +29,12 @@ export default function ContactForm() {
 
       <label className="field">
         <span>Subject</span>
-        <input className="input" type="text" name="subject" required maxLength="160" placeholder="e.g. Media kit request" />
+        <input className="input" type="text" name="subject" required maxLength="160" placeholder="e.g. Communications strategy enquiry" />
       </label>
 
       <label className="field">
         <span>Message</span>
-        <textarea className="textarea big" name="message" required maxLength="3000" placeholder="Tell us about your PR needs…" />
+        <textarea className="textarea big" name="message" required maxLength="3000" placeholder="Tell us about your communication needs…" />
       </label>
 
       <button className="btn btnPrimary" type="submit" disabled={pending}>
@@ -48,7 +42,7 @@ export default function ContactForm() {
       </button>
 
       <p style={{ marginTop: 14, fontSize: 13, color: 'var(--muted)' }}>
-        Or email us directly: <a href="mailto:hello@shikopr.com" style={{ color: 'var(--brand-2)', fontWeight: 600 }}>hello@shikopr.com</a>
+        Or email us directly: <a href="mailto:doubleapublicrelations@gmail.com" style={{ color: 'var(--brand-2)', fontWeight: 600 }}>doubleapublicrelations@gmail.com</a>
       </p>
     </form>
   )

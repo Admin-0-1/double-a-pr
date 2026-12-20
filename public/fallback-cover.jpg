@@ -1,5 +1,31 @@
 <svg width="1200" height="630" viewBox="0 0 1200 630" xmlns="http://www.w3.org/2000/svg">
-  <rect width="1200" height="630" fill="#0f172a"/>
-  <text x="600" y="320" fontFamily="Georgia, serif" fontSize="48" fontWeight="bold" fill="#ffffff" textAnchor="middle">Shiko PR</text>
-  <text x="600" y="370" fontFamily="Arial, sans-serif" fontSize="20" fill="#94a3b8" textAnchor="middle">Strategic PR for Kenyan brands</text>
+  <!-- Background gradient -->
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#0E3B2E;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#0E211B;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bgGrad)"/>
+  
+  <!-- Subtle pattern -->
+  <g opacity="0.05">
+    <rect x="0" y="0" width="1200" height="630" fill="#ffffff"/>
+  </g>
+  
+  <!-- Double A Monogram (large) -->
+  <g transform="translate(600, 280)" fill="#ffffff">
+    <!-- First A -->
+    <polygon points="-84,-80 -42,-200 0,-80 -6,-80 -42,-120 -78,-80" fill="#ffffff"/>
+    <!-- Second A -->
+    <polygon points="6,-80 48,-200 90,-80 78,-80 42,-120 18,-80" fill="#ffffff"/>
+    <!-- Accent line -->
+    <rect x="-42" y="-120" width="84" height="4" fill="#E0521F" rx="2"/>
+  </g>
+  
+  <!-- Company name -->
+  <text x="600" y="430" font-family="Georgia, serif" font-size="48" font-weight="bold" fill="#ffffff" text-anchor="middle" letter-spacing="4">DOUBLE A PUBLIC RELATIONS</text>
+  
+  <!-- Tagline -->
+  <text x="600" y="485" font-family="Manrope, sans-serif" font-size="20" fill="#E0521F" text-anchor="middle" font-weight="500" letter-spacing="3">STRATEGIC COMMUNICATIONS FOR AFRICAN IMPACT</text>
 </svg>

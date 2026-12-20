@@ -34,7 +34,26 @@
   gap: 20px;
 }
 
-.page { padding: 24px 0 60px; }
+.page {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 110px var(--container-padding) 60px;
+}
+
+.breadcrumb {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--muted);
+  margin-bottom: 22px;
+  flex-wrap: wrap;
+}
+.breadcrumb a { color: var(--brand); }
+.breadcrumb a:hover { text-decoration: underline; }
 
 .breakingWrap { margin-bottom: 24px; }
 

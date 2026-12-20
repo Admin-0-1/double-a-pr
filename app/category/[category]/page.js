@@ -1,16 +1,14 @@
 import Link from 'next/link'
-import { createPublicClient } from '@/lib/supabase/server'
-import { getLatest } from '@/lib/press_releases'
+import { getLatest } from '@/lib/blogs'
 import { sectionSeo, siteUrl, absUrl, fallbackCoverImage } from '@/lib/site'
-import PressReleaseCard from '@/components/PressReleaseCard'
+import BlogCard from '@/components/BlogCard'
 import styles from '@/app/page.module.css'
 
 export const revalidate = 3600
 
 export async function generateMetadata({ params }) {
-  const { category } = params
-  const supabase = createPublicClient()
-  const items = await getLatest(supabase, { limit: 1, category }).then((r) => r[0] || null)
+  const { category } = await params
+  const items = await getLatest({ limit: 1, category }).then((r) => r[0] || null)
   const seo = sectionSeo(category)
   const image = absUrl(items?.cover_image_url) || fallbackCoverImage()
 
@@ -23,18 +21,17 @@ export async function generateMetadata({ params }) {
       title: seo.title,
       description: seo.description,
       url: `/category/${category}`,
-      siteName: 'Shiko PR',
+      siteName: 'Double A Public Relations',
       type: 'website',
-      ...(image ? { images: [{ url: image, width: 1200, height: 630, alt: items?.title || 'Shiko PR' }] } : {}),
+      ...(image ? { images: [{ url: image, width: 1200, height: 630, alt: items?.title || 'Double A Public Relations' }] } : {}),
     },
     twitter: { card: image ? 'summary_large_image' : 'summary', title: seo.title, description: seo.description, ...(image ? { images: [image] } : {}) },
   }
 }
 
-export default async function CategoryPage({ params, searchParams }) {
-  const { category } = params
-  const supabase = createPublicClient()
-  const items = await getLatest(supabase, { limit: 24, category })
+export default async function CategoryPage({ params }) {
+  const { category } = await params
+  const items = await getLatest({ limit: 24, category })
   const seo = sectionSeo(category)
 
   return (
@@ -54,13 +51,13 @@ export default async function CategoryPage({ params, searchParams }) {
         {items.length > 0 ? (
           <div className={styles.grid3}>
             {items.map((r) => (
-              <PressReleaseCard key={r.id} release={r} variant="card" />
+              <BlogCard key={r.id} blog={r} variant="card" />
             ))}
           </div>
         ) : (
           <div className="empty">
-            <h3>No releases in this category yet</h3>
-            <p>Check back soon — new releases will appear here.</p>
+            <h3>No blogs in this category yet</h3>
+            <p>Check back soon — new blogs will appear here.</p>
           </div>
         )}
       </section>

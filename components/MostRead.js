@@ -1,31 +1,16 @@
-'use client'
+import { getMostRead } from '@/lib/blogs'
+import BlogCard from '@/components/BlogCard'
 
-import { useEffect, useState } from 'react'
-import { createClient } from '@/lib/supabase/client'
-import { getMostRead } from '@/lib/press_releases'
-import PressReleaseCard from '@/components/PressReleaseCard'
-
-export default function MostRead({ limit = 5 }) {
-  const [items, setItems] = useState([])
-  const [loaded, setLoaded] = useState(false)
-
-  useEffect(() => {
-    if (loaded) return
-    const supabase = createClient()
-    getMostRead(supabase, { limit }).then((rows) => {
-      setItems(rows)
-      setLoaded(true)
-    })
-  }, [limit, loaded])
-
-  if (!loaded) return null
+export default async function MostRead({ limit = 5 }) {
+  const items = await getMostRead({ limit })
+  if (items.length === 0) return null
 
   return (
     <section aria-label="Most read">
       <h2 className="sectionTitle" style={{ fontSize: 20 }}>Most read</h2>
       <div style={{ display: 'grid', gap: 16 }}>
         {items.map((r) => (
-          <PressReleaseCard key={r.id} release={r} variant="small" />
+          <BlogCard key={r.id} blog={r} variant="small" />
         ))}
       </div>
     </section>
