@@ -33,31 +33,36 @@ export async function createBlogAction(prevState, formData) {
   }
 
   const now = new Date().toISOString()
-  const saved = await dbTransaction((db) => {
-    const id = crypto.randomUUID()
-    const slug = uniqueSlug(db, title)
-    db.run(
-      `INSERT INTO blogs
-        (id, author_id, author_name, title, slug, excerpt, content, cover_image_url, category, status, published_at, created_at, updated_at)
-       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
-      [
-        id,
-        profile.id,
-        profile.full_name || profile.email,
-        title,
-        slug,
-        excerpt,
-        content,
-        coverUrl,
-        category,
-        finalStatus,
-        finalStatus === 'published' ? now : null,
-        now,
-        now,
-      ]
-    )
-    return { id, slug }
-  })
+  let saved
+  try {
+    saved = await dbTransaction((db) => {
+      const id = crypto.randomUUID()
+      const slug = uniqueSlug(db, title)
+      db.run(
+        `INSERT INTO blogs
+          (id, author_id, author_name, title, slug, excerpt, content, cover_image_url, category, status, published_at, created_at, updated_at)
+         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+        [
+          id,
+          profile.id,
+          profile.full_name || profile.email,
+          title,
+          slug,
+          excerpt,
+          content,
+          coverUrl,
+          category,
+          finalStatus,
+          finalStatus === 'published' ? now : null,
+          now,
+          now,
+        ]
+      )
+      return { id, slug }
+    })
+  } catch (err) {
+    return { error: err?.message || 'Could not save the blog. Please try again.' }
+  }
 
   revalidatePath('/', 'layout')
   revalidatePath('/blogs', 'layout')
