@@ -42,6 +42,12 @@ export async function GET() {
     } catch (err) {
       info.metadataError = err?.message || String(err)
     }
+    try {
+      await withTimeout(store.delete('database.sqlite'), 5000)
+      info.legacyDbDeleted = true
+    } catch (err) {
+      info.deleteError = err?.message || String(err)
+    }
   } catch (err) {
     info.blobError = err?.message || String(err)
   }
