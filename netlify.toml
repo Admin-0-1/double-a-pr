@@ -33,8 +33,3 @@
   to = "/:splat"
   status = 301
   conditions = { Query = "" }
-
-[functions]
-  "netlify/edge-functions/*"
-    memory = 512
-    timeout = 10
