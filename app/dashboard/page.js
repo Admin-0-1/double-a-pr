@@ -9,11 +9,19 @@ export const dynamic = 'force-dynamic'
 
 export default async function DashboardPage() {
   const { profile } = await requireUser('/dashboard')
-  const [blogs, teamRow] = await Promise.all([
-    listBlogs({ profile, limit: 8 }),
-    dbGet('SELECT COUNT(*) AS n FROM users'),
-  ])
-  const teamCount = teamRow?.n || 0
+  let blogs = []
+  let teamCount = 1
+
+  try {
+    const [blogRows, teamRow] = await Promise.all([
+      listBlogs({ profile, limit: 8 }),
+      dbGet('SELECT COUNT(*) AS n FROM users'),
+    ])
+    blogs = blogRows
+    teamCount = teamRow?.n || 1
+  } catch {
+    // Keep the dashboard usable if the embedded datastore is temporarily unavailable.
+  }
 
   return (
     <div className={styles.container}>
