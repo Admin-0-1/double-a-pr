@@ -24,11 +24,24 @@ export async function GET() {
 
   try {
     const { getStore } = await import('@netlify/blobs')
-    const store = getStore({ name: 'double-a-pr-debug', consistency: 'strong' })
+    const store = getStore({ name: 'double-a-pr', consistency: 'strong' })
     const started = Date.now()
     await withTimeout(store.set('ping', 'ok'), 5000)
     info.blobWriteMs = Date.now() - started
     info.blobValue = await withTimeout(store.get('ping'), 5000)
+    try {
+      const db = await withTimeout(store.get('database.sqlite', { type: 'arrayBuffer' }), 5000)
+      info.databaseGetType = typeof db
+      info.databaseGetLength = db?.byteLength ?? null
+    } catch (err) {
+      info.databaseGetError = err?.message || String(err)
+    }
+    try {
+      const meta = await withTimeout(store.getWithMetadata('ping'), 5000)
+      info.metadataKeys = Object.keys(meta || {})
+    } catch (err) {
+      info.metadataError = err?.message || String(err)
+    }
   } catch (err) {
     info.blobError = err?.message || String(err)
   }
