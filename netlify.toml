@@ -1,7 +1,8 @@
 [build]
-  command = "next build"
-  publish = ".next"
-  environment = { NODE_VERSION = "22" }
+  command = "npm run build"
+
+[build.environment]
+  NODE_VERSION = "22"
 
 [[headers]]
   for = "/_next/static/*"
@@ -27,9 +28,3 @@
   for = "/api/*"
   [headers.values]
     Cache-Control = "public, max-age=60, s-maxage=60, must-revalidate"
-
-[[redirects]]
-  from = "/*/"
-  to = "/:splat"
-  status = 301
-  conditions = { Query = "" }
