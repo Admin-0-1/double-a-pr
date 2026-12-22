@@ -52,7 +52,6 @@ export default function TestimonialForm({ mode, testimonial = null }) {
     <form
       action={action}
       noValidate
-      encType="multipart/form-data"
       onSubmit={(event) => {
         if (fileError) event.preventDefault()
       }}
