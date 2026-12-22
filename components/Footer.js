@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import {
   SITE_NAME,
+  SITE_TAGLINE,
   SITE_EMAIL,
   SITE_PHONE,
   SITE_PHONE_HREF,
@@ -38,7 +39,11 @@ export default function Footer() {
         <div className="footer-brand">
           <Link href="/" className="footer-logo" aria-label={`${SITE_NAME} home`}>
             <img src="/logo-icon.svg" alt={SITE_NAME} width="42" height="42" />
+            <span>{SITE_NAME}</span>
           </Link>
+          <p className="footer-tagline">
+            {SITE_TAGLINE} A boutique strategic communications and public relations consultancy based in {SITE_LOCATION}.
+          </p>
           <p className="footer-tagline" style={{ marginBottom: '0.4rem' }}>
             <a href={`mailto:${SITE_EMAIL}`} style={{ color: 'rgba(255,253,249,0.82)' }}>{SITE_EMAIL}</a>
           </p>
