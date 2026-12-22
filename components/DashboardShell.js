@@ -15,7 +15,7 @@ const ADMIN_ITEMS = [
   { href: '/admin', label: 'Admin panel', icon: 'shield' },
   { href: '/admin/inquiries', label: 'Inquiries', icon: 'mail' },
   { href: '/admin/testimonials', label: 'Testimonials', icon: 'quote' },
-  { href: '/admin/settings', label: 'Settings', icon: 'settings' },
+  { href: '/admin/settings', label: 'Contacts', icon: 'settings' },
   { href: '/admin/users', label: 'Users', icon: 'users' },
 ]
 
@@ -38,7 +38,7 @@ function pageTitle(pathname) {
   if (pathname === '/dashboard/blogs') return 'Blogs'
   if (pathname === '/dashboard/blogs/new') return 'New blog'
   if (pathname.startsWith('/dashboard/blogs/')) return 'Edit blog'
-  if (pathname.startsWith('/dashboard/settings')) return 'Settings'
+  if (pathname.startsWith('/dashboard/settings')) return 'Contacts'
   return 'Dashboard'
 }
 
