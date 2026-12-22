@@ -65,7 +65,6 @@ export default function Header() {
       <div className="header-inner">
         <Link href="/" className="logo" aria-label={`${SITE_NAME} home`}>
           <img src="/logo.svg" alt={SITE_NAME} width="42" height="42" />
-          <span>{SITE_NAME}</span>
         </Link>
 
         <nav id="main-nav" className={`nav ${menuOpen ? 'open' : ''}`} role="navigation" aria-label="Main navigation">
