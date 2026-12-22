@@ -6,7 +6,7 @@ import Footer from '@/components/Footer'
 
 const CHROMELESS_PREFIXES = ['/dashboard', '/admin', '/login', '/auth']
 
-export default function SiteChrome({ children }) {
+export default function SiteChromeClient({ children, contact, socials }) {
   const pathname = usePathname() || '/'
   const chromeless = CHROMELESS_PREFIXES.some(
     (prefix) => pathname === prefix || pathname.startsWith(`${prefix}/`)
@@ -16,9 +16,9 @@ export default function SiteChrome({ children }) {
 
   return (
     <>
-      <Header />
+      <Header contact={contact} socials={socials} />
       <main>{children}</main>
-      <Footer />
+      <Footer contact={contact} socials={socials} />
     </>
   )
 }

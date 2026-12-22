@@ -1,19 +1,14 @@
 import Link from 'next/link'
 import ContactForm from '@/components/ContactForm'
-import {
-  SITE_EMAIL,
-  SITE_PHONE,
-  SITE_PHONE_HREF,
-  SITE_LOCATION,
-  SITE_LINKEDIN,
-} from '@/lib/site'
+import { getSiteContact, getSiteSocials } from '@/lib/site'
 
 export const metadata = {
   title: 'Contact Us',
-  description: 'Get in touch with Double A Public Relations in Nairobi, Kenya. Email doubleapublicrelations@gmail.com or call 0726134512.',
+  description: 'Get in touch with Double A Public Relations.',
 }
 
-export default function ContactPage() {
+export default async function ContactPage() {
+  const [contact, socials] = await Promise.all([getSiteContact(), getSiteSocials()])
   return (
     <>
       <section className="page-hero" aria-labelledby="page-title">
@@ -51,7 +46,7 @@ export default function ContactPage() {
                     </div>
                     <div>
                       <p style={{ color: 'var(--text-muted)', fontSize: '0.875rem', marginBottom: '0.25rem' }}>Email</p>
-                      <a href={`mailto:${SITE_EMAIL}`} style={{ fontWeight: 600, color: 'var(--text)' }}>{SITE_EMAIL}</a>
+                      <a href={`mailto:${contact.email}`} style={{ fontWeight: 600, color: 'var(--text)' }}>{contact.email}</a>
                     </div>
                   </div>
 
@@ -61,7 +56,7 @@ export default function ContactPage() {
                     </div>
                     <div>
                       <p style={{ color: 'var(--text-muted)', fontSize: '0.875rem', marginBottom: '0.25rem' }}>Telephone</p>
-                      <a href={SITE_PHONE_HREF} style={{ fontWeight: 600, color: 'var(--text)' }}>{SITE_PHONE}</a>
+                      <a href={contact.phoneHref} style={{ fontWeight: 600, color: 'var(--text)' }}>{contact.phone}</a>
                     </div>
                   </div>
 
@@ -72,7 +67,7 @@ export default function ContactPage() {
                     <div>
                       <p style={{ color: 'var(--text-muted)', fontSize: '0.875rem', marginBottom: '0.25rem' }}>Location</p>
                       <address style={{ fontStyle: 'normal', fontWeight: 600, color: 'var(--text)', lineHeight: 1.6 }}>
-                        {SITE_LOCATION}
+                        {contact.location}
                       </address>
                     </div>
                   </div>
@@ -83,7 +78,7 @@ export default function ContactPage() {
                     </div>
                     <div>
                       <p style={{ color: 'var(--text-muted)', fontSize: '0.875rem', marginBottom: '0.25rem' }}>LinkedIn</p>
-                      <a href={SITE_LINKEDIN} target="_blank" rel="noopener noreferrer" style={{ fontWeight: 600, color: 'var(--text)' }}>Double A Public Relations</a>
+                      <a href={socials.linkedin} target="_blank" rel="noopener noreferrer" style={{ fontWeight: 600, color: 'var(--text)' }}>Double A Public Relations</a>
                     </div>
                   </div>
                 </div>
@@ -100,8 +95,8 @@ export default function ContactPage() {
             Let&apos;s put your work, your ideas and your story in front of the people who need to hear them.
           </p>
           <div className="cta-actions animate-fade-up delay-2">
-            <a href={`mailto:${SITE_EMAIL}`} className="btn btn-white">{SITE_EMAIL}</a>
-            <a href={SITE_PHONE_HREF} className="btn btn-outline-white">{SITE_PHONE}</a>
+            <a href={`mailto:${contact.email}`} className="btn btn-white">{contact.email}</a>
+            <a href={contact.phoneHref} className="btn btn-outline-white">{contact.phone}</a>
           </div>
         </div>
       </section>

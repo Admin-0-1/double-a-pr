@@ -1,14 +1,13 @@
 import './globals.css'
-import SiteChrome from '@/components/SiteChrome'
+import SiteChromeWrapper from '@/components/SiteChromeWrapper'
 import {
   SITE_NAME,
   SITE_TAGLINE,
-  SITE_EMAIL,
-  SITE_PHONE,
-  SITE_LOCATION,
-  SITE_LINKEDIN,
   siteUrl,
 } from '@/lib/site'
+
+const FALLBACK_EMAIL = 'doubleapublicrelations@gmail.com'
+const FALLBACK_LINKEDIN = 'https://www.linkedin.com/company/double-a-public-relations'
 
 export const metadata = {
   metadataBase: new URL(siteUrl()),
@@ -44,10 +43,10 @@ const schemaJsonLd = {
       url: siteUrl(),
       logo: { '@type': 'ImageObject', url: `${siteUrl()}/logo.svg` },
       description: 'Boutique strategic communications and public relations consultancy in Nairobi, Kenya.',
-      email: SITE_EMAIL,
+      email: FALLBACK_EMAIL,
       telephone: '+254726134512',
       address: { '@type': 'PostalAddress', addressLocality: 'Nairobi', addressCountry: 'KE' },
-      sameAs: [SITE_LINKEDIN],
+      sameAs: [FALLBACK_LINKEDIN],
     },
     {
       '@type': 'WebSite',
@@ -70,7 +69,7 @@ export default function RootLayout({ children }) {
       <body>
         <script dangerouslySetInnerHTML={{ __html: themeInit }} />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schemaJsonLd) }} />
-        <SiteChrome>{children}</SiteChrome>
+        <SiteChromeWrapper>{children}</SiteChromeWrapper>
       </body>
     </html>
   )

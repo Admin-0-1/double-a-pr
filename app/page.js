@@ -3,11 +3,8 @@ import {
   SITE_NAME,
   SITE_DESCRIPTION,
   SITE_TAGLINE,
-  SITE_EMAIL,
-  SITE_PHONE,
-  SITE_PHONE_HREF,
-  SITE_LOCATION,
 } from '@/lib/site'
+import { getSiteContact } from '@/lib/site'
 import { SERVICES } from '@/app/services/page'
 import { getPublishedTestimonials } from '@/lib/testimonials'
 
@@ -112,6 +109,8 @@ export default async function HomePage() {
   } catch {
     testimonials = []
   }
+
+  const contact = await getSiteContact()
 
   return (
     <>
@@ -324,10 +323,10 @@ export default async function HomePage() {
             <Link href="/services" className="btn btn-outline-white">Our Services</Link>
           </div>
           <p className="animate-fade-up delay-3" style={{ marginTop: '1.75rem', color: 'rgba(255,253,249,0.9)', fontSize: '0.9375rem' }}>
-            <a href={`mailto:${SITE_EMAIL}`} style={{ textDecoration: 'underline' }}>{SITE_EMAIL}</a>
+            <a href={`mailto:${contact.email}`} style={{ textDecoration: 'underline' }}>{contact.email}</a>
             {' · '}
-            <a href={SITE_PHONE_HREF} style={{ textDecoration: 'underline' }}>{SITE_PHONE}</a>
-            {' · '}{SITE_LOCATION}
+            <a href={contact.phoneHref} style={{ textDecoration: 'underline' }}>{contact.phone}</a>
+            {' · '}{contact.location}
           </p>
         </div>
       </section>

@@ -62,7 +62,7 @@ export default function AboutPage() {
         <div className="container">
           <div className="about-inner">
             <div>
-              <span className="about-tag animate-fade-up">01. ABOUT US</span>
+              <span className="about-tag animate-fade-up">ABOUT US</span>
               <h2 id="about-title" className="animate-fade-up delay-1">A boutique strategic communications consultancy</h2>
               <p className="lead animate-fade-up delay-2 mt-2">
                 Double A Public Relations (AAPR) is a boutique strategic communications and public relations consultancy working with organisations that understand the importance of how they communicate, how they are perceived and how they engage with the people who matter to their work.
@@ -88,7 +88,7 @@ export default function AboutPage() {
       <section className="section" style={{ background: 'var(--paper)' }} aria-labelledby="story-title">
         <div className="container">
           <div style={{ maxWidth: '800px', margin: '0 auto' }}>
-            <span className="about-tag animate-fade-up">02. OUR STORY</span>
+            <span className="about-tag animate-fade-up">OUR STORY</span>
             <h2 id="story-title" className="animate-fade-up delay-1">Why we exist</h2>
             <p className="lead animate-fade-up delay-2 mt-2">
               Double A Public Relations was established from a practical understanding of the role communication plays in the growth and credibility of organisations.
@@ -114,14 +114,14 @@ export default function AboutPage() {
         <div className="container">
           <div className="why-grid" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))' }}>
             <article className="pillar-card animate-fade-up">
-              <span className="portfolio-category">03. Our Vision</span>
+              <span className="portfolio-category">Our Vision</span>
               <h2 id="vision-title" style={{ fontSize: '1.4rem', margin: '0.4rem 0 0.75rem' }}>Our Vision</h2>
               <p className="pillar-desc" style={{ fontSize: '1rem' }}>
                 To become a leading African strategic communications consultancy, recognised for helping organisations communicate effectively, build credible brands and strengthen their influence.
               </p>
             </article>
             <article className="pillar-card animate-fade-up delay-1">
-              <span className="portfolio-category">04. Our Mission</span>
+              <span className="portfolio-category">Our Mission</span>
               <h2 style={{ fontSize: '1.4rem', margin: '0.4rem 0 0.75rem' }}>Our Mission</h2>
               <p className="pillar-desc" style={{ fontSize: '1rem' }}>
                 To provide thoughtful, practical and effective communication solutions that help organisations build relationships, strengthen their reputation, reach the right audiences and advance their objectives.
@@ -135,7 +135,7 @@ export default function AboutPage() {
       <section className="section" style={{ background: 'var(--bg-teal-light)' }} aria-labelledby="values-title">
         <div className="container">
           <div style={{ textAlign: 'center', maxWidth: '700px', margin: '0 auto 3rem' }}>
-            <span className="about-tag animate-fade-up">05. OUR CORE VALUES</span>
+            <span className="about-tag animate-fade-up">OUR CORE VALUES</span>
             <h2 id="values-title" className="animate-fade-up delay-1 mt-2">What We Stand For</h2>
           </div>
           <div className="why-grid" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))' }}>
@@ -154,7 +154,7 @@ export default function AboutPage() {
       <section className="section" aria-labelledby="team-title">
         <div className="container">
           <div style={{ maxWidth: '820px', margin: '0 auto' }}>
-            <span className="about-tag animate-fade-up">12. FOUNDER AND LEADERSHIP</span>
+            <span className="about-tag animate-fade-up">FOUNDER AND LEADERSHIP</span>
             <h2 id="team-title" className="animate-fade-up delay-1 mt-2">Ann Wanjiru Kinyua</h2>
             <p className="lead animate-fade-up delay-1 mt-2" style={{ color: 'var(--brand-orange)', fontWeight: 700 }}>
               Founder and Lead Communications Strategist
@@ -182,7 +182,7 @@ export default function AboutPage() {
       <section className="section" style={{ background: 'var(--paper)' }} aria-labelledby="process-title">
         <div className="container">
           <div style={{ textAlign: 'center', maxWidth: '700px', margin: '0 auto 3rem' }}>
-            <span className="about-tag animate-fade-up">11. OUR ENGAGEMENT PROCESS</span>
+            <span className="about-tag animate-fade-up">OUR ENGAGEMENT PROCESS</span>
             <h2 id="process-title" className="animate-fade-up delay-1 mt-2">How we work with clients</h2>
             <p className="lead animate-fade-up delay-2 mt-2" style={{ margin: '1rem auto 0' }}>
               Our engagement process is designed to establish clear expectations and ensure that every assignment has an agreed direction.
@@ -204,7 +204,7 @@ export default function AboutPage() {
       <section className="section" aria-labelledby="commitment-title">
         <div className="container">
           <div style={{ maxWidth: '800px', margin: '0 auto' }}>
-            <span className="about-tag animate-fade-up">13. OUR COMMITMENT</span>
+            <span className="about-tag animate-fade-up">OUR COMMITMENT</span>
             <h2 id="commitment-title" className="animate-fade-up delay-1">Our commitment to you</h2>
             <p className="animate-fade-up delay-2 mt-4">
               We understand that every organisation has objectives to meet, relationships to maintain and responsibilities to the people it serves. Our commitment is to approach each assignment with the attention, professionalism and understanding it deserves.
