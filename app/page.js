@@ -9,6 +9,7 @@ import {
   SITE_LOCATION,
 } from '@/lib/site'
 import { SERVICES } from '@/app/services/page'
+import { getPublishedTestimonials } from '@/lib/testimonials'
 
 export const revalidate = 3600
 
@@ -104,7 +105,14 @@ const INDUSTRIES = [
   'Small and Medium-Sized Enterprises',
 ]
 
-export default function HomePage() {
+export default async function HomePage() {
+  let testimonials = []
+  try {
+    testimonials = await getPublishedTestimonials({ limit: 6 })
+  } catch {
+    testimonials = []
+  }
+
   return (
     <>
       {/* Hero Section */}
@@ -214,6 +222,46 @@ export default function HomePage() {
         </div>
       </section>
 
+      {/* Testimonials */}
+      {testimonials.length > 0 && (
+        <section className="testimonials section" aria-labelledby="testimonials-title">
+          <div className="container">
+            <div className="why-header">
+              <span className="about-tag animate-fade-up">CLIENT TESTIMONIALS</span>
+              <h2 id="testimonials-title" className="why-title animate-fade-up delay-1">What our clients say</h2>
+              <p className="why-subtitle animate-fade-up delay-2">
+                The trust our clients place in us is built through thoughtful work, clear communication and dependable delivery.
+              </p>
+            </div>
+            <div className="testimonials-grid">
+              {testimonials.map((testimonial, i) => (
+                <article key={testimonial.id} className="testimonial-card animate-fade-up" style={{ animationDelay: `${(i + 1) * 80}ms` }}>
+                  <span className="testimonial-mark" aria-hidden="true">&ldquo;</span>
+                  <blockquote className="testimonial-quote">{testimonial.quote}</blockquote>
+                  <footer className="testimonial-footer">
+                    {testimonial.avatar_url ? (
+                      <img src={testimonial.avatar_url} alt={testimonial.author_name} className="testimonial-avatar" loading="lazy" />
+                    ) : (
+                      <span className="testimonial-avatar testimonial-avatar-initials" aria-hidden="true">
+                        {getInitials(testimonial.author_name)}
+                      </span>
+                    )}
+                    <div>
+                      <div className="testimonial-name">{testimonial.author_name}</div>
+                      {(testimonial.author_title || testimonial.company) && (
+                        <div className="testimonial-role">
+                          {[testimonial.author_title, testimonial.company].filter(Boolean).join(' · ')}
+                        </div>
+                      )}
+                    </div>
+                  </footer>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
       {/* Industries */}
       <section className="section" aria-labelledby="industries-title" style={{ background: 'var(--paper)' }}>
         <div className="container">
@@ -285,6 +333,16 @@ export default function HomePage() {
       </section>
     </>
   )
+}
+
+function getInitials(name) {
+  return String(name || '')
+    .trim()
+    .split(/\s+/)
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((part) => part.charAt(0).toUpperCase())
+    .join('') || 'A'
 }
 
 function getServiceIcon(name) {

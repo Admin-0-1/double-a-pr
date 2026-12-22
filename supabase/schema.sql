@@ -85,6 +85,21 @@ create table if not exists public.settings (
   updated_at timestamptz not null default now()
 );
 
+create table if not exists public.testimonials (
+  id text primary key,
+  quote text not null,
+  author_name text not null,
+  author_title text not null default '',
+  company text not null default '',
+  avatar_url text,
+  published boolean not null default true,
+  sort_order integer not null default 0,
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now()
+);
+create index if not exists testimonials_published_sort_idx
+  on public.testimonials(published, sort_order asc, created_at desc);
+
 -- The app talks to Supabase only from trusted server code using the service role
 -- key, so enable RLS on every table and keep anon/authenticated locked out.
 alter table public.users enable row level security;
@@ -94,9 +109,10 @@ alter table public.clients enable row level security;
 alter table public.media_coverage enable row level security;
 alter table public.media_inquiries enable row level security;
 alter table public.settings enable row level security;
+alter table public.testimonials enable row level security;
 
 revoke all on public.users, public.sessions, public.blogs, public.clients,
-  public.media_coverage, public.media_inquiries, public.settings
+  public.media_coverage, public.media_inquiries, public.settings, public.testimonials
   from anon, authenticated;
 
 grant usage on schema public to service_role;
