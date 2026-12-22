@@ -43,8 +43,12 @@ const nextConfig = {
   },
 
   // Reduce client-side JS: no unused polyfills.
+  // Allow testimonial avatar uploads through Server Actions (5 MB limit + overhead).
   experimental: {
     optimizePackageImports: [],
+    serverActions: {
+      bodySizeLimit: '6mb',
+    },
   },
 }
 

@@ -100,6 +100,17 @@ create table if not exists public.testimonials (
 create index if not exists testimonials_published_sort_idx
   on public.testimonials(published, sort_order asc, created_at desc);
 
+-- Public bucket for avatar images uploaded from Admin → Testimonials.
+insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
+values (
+  'testimonial-avatars',
+  'testimonial-avatars',
+  true,
+  5242880,
+  array['image/jpeg', 'image/png', 'image/webp', 'image/gif']
+)
+on conflict (id) do nothing;
+
 -- The app talks to Supabase only from trusted server code using the service role
 -- key, so enable RLS on every table and keep anon/authenticated locked out.
 alter table public.users enable row level security;
