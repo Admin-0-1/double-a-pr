@@ -78,13 +78,7 @@ export default function AboutPage() {
               </p>
             </div>
             <div className="about-mark animate-fade-up delay-5" aria-hidden="true">
-              <svg viewBox="0 0 64 64" fill="none">
-                <path d="M6 52 L21 10 L36 52" stroke="#F7F2E8" strokeWidth="4.5" strokeLinecap="round" strokeLinejoin="round"/>
-                <path d="M12.5 37 H29.5" stroke="#F7F2E8" strokeWidth="4.5" strokeLinecap="round"/>
-                <path d="M29 52 L44 10 L59 52" stroke="#F7F2E8" strokeWidth="4.5" strokeLinecap="round" strokeLinejoin="round"/>
-                <path d="M35.5 37 H52.5" stroke="#F7F2E8" strokeWidth="4.5" strokeLinecap="round"/>
-                <circle cx="61" cy="50" r="4.2" fill="#FF7A45"/>
-              </svg>
+              <img src="/logo.svg" alt="" style={{ width: '70%', height: 'auto', aspectRatio: '1 / 1', objectFit: 'contain', display: 'block', borderRadius: 'var(--radius-lg)' }} />
             </div>
           </div>
         </div>

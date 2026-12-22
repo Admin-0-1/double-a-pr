@@ -44,14 +44,7 @@ export default function DashboardShell({ profile, children, pathname: initialPat
       <aside className={`${styles.sidebar} ${navOpen ? styles.open : ''}`} aria-label="Dashboard navigation">
         <div className={styles.brand}>
           <Link href="/dashboard" className={styles.logoLink} aria-label="Double A PR Dashboard">
-            <svg width="36" height="36" viewBox="0 0 64 64" fill="none" aria-hidden="true" style={{ borderRadius: 10, flexShrink: 0 }}>
-              <rect width="64" height="64" rx="15" fill="#E0521F"/>
-              <path d="M11 47 L21.5 17 L32 47" stroke="#F7F2E8" strokeWidth="4.2" strokeLinecap="round" strokeLinejoin="round"/>
-              <path d="M15.8 36.5 H27.2" stroke="#F7F2E8" strokeWidth="4.2" strokeLinecap="round"/>
-              <path d="M28 47 L38.5 17 L49 47" stroke="#F7F2E8" strokeWidth="4.2" strokeLinecap="round" strokeLinejoin="round"/>
-              <path d="M32.8 36.5 H44.2" stroke="#F7F2E8" strokeWidth="4.2" strokeLinecap="round"/>
-              <circle cx="53" cy="46" r="3.6" fill="#F7F2E8"/>
-            </svg>
+            <img src="/logo.svg" alt="" width="36" height="36" style={{ borderRadius: 10, flexShrink: 0 }} />
             <span>Double A PR</span>
           </Link>
           <div className={styles.brandTag}>Dashboard · {profile.role}</div>

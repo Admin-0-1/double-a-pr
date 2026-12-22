@@ -9,7 +9,7 @@
 }
 .card:hover {
   border-color: var(--line-strong);
-  box-shadow: 0 22px 38px -26px rgba(14, 33, 27, 0.4);
+  box-shadow: 0 22px 38px -26px rgba(0, 0, 0, 0.7);
   transform: translateY(-3px);
   text-decoration: none;
 }

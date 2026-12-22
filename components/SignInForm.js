@@ -27,14 +27,7 @@ export default function SignInForm({ next }) {
       <div className={styles.card}>
         <div className={styles.header}>
           <div className={styles.logo}>
-            <svg width="42" height="42" viewBox="0 0 64 64" fill="none" aria-hidden="true">
-              <rect width="64" height="64" rx="15" fill="#0E3B2E"/>
-              <path d="M11 47 L21.5 17 L32 47" stroke="#F7F2E8" strokeWidth="4.2" strokeLinecap="round" strokeLinejoin="round"/>
-              <path d="M15.8 36.5 H27.2" stroke="#F7F2E8" strokeWidth="4.2" strokeLinecap="round"/>
-              <path d="M28 47 L38.5 17 L49 47" stroke="#F7F2E8" strokeWidth="4.2" strokeLinecap="round" strokeLinejoin="round"/>
-              <path d="M32.8 36.5 H44.2" stroke="#F7F2E8" strokeWidth="4.2" strokeLinecap="round"/>
-              <circle cx="53" cy="46" r="3.6" fill="#E0521F"/>
-            </svg>
+            <img src="/logo.svg" alt="" width="42" height="42" style={{ borderRadius: 10 }} />
             <span>Double A PR</span>
           </div>
           <h1 className={styles.title}>Welcome back</h1>

@@ -8,8 +8,8 @@
   padding: 48px 20px;
   overflow: hidden;
   background:
-    radial-gradient(800px 420px at 85% 8%, rgba(224, 82, 31, 0.3), transparent 62%),
-    radial-gradient(640px 380px at 8% 96%, rgba(228, 239, 233, 0.1), transparent 60%),
+    radial-gradient(800px 420px at 85% 8%, rgba(217, 120, 171, 0.26), transparent 62%),
+    radial-gradient(640px 380px at 8% 96%, rgba(168, 230, 218, 0.12), transparent 60%),
     var(--bg-navy);
 }
 
@@ -18,8 +18,8 @@
   position: absolute;
   inset: 0;
   background-image:
-    linear-gradient(rgba(255, 253, 249, 0.05) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 253, 249, 0.05) 1px, transparent 1px);
+    linear-gradient(rgba(168, 230, 218, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(168, 230, 218, 0.05) 1px, transparent 1px);
   background-size: 72px 72px;
   pointer-events: none;
 }
@@ -29,7 +29,7 @@
   width: 100%;
   max-width: 440px;
   background: var(--paper);
-  border: 1px solid rgba(255, 253, 249, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.1);
   border-radius: 20px;
   padding: 44px 40px;
   box-shadow: 0 40px 80px -40px rgba(0, 0, 0, 0.6);
@@ -120,7 +120,7 @@
 .input:focus {
   outline: none;
   border-color: var(--focus);
-  box-shadow: 0 0 0 3px rgba(224, 82, 31, 0.16);
+  box-shadow: 0 0 0 3px rgba(217, 120, 171, 0.22);
 }
 
 .input:disabled {
@@ -211,15 +211,15 @@
 }
 
 .alertError {
-  background: #fef2f2;
-  border: 1px solid #fecaca;
-  color: #991b1b;
+  background: #2a1218;
+  border: 1px solid #6b2a36;
+  color: #f5b5c0;
 }
 
 .alertSuccess {
-  background: #f0fdf4;
-  border: 1px solid #bbf7d0;
-  color: #14532d;
+  background: #0f2a25;
+  border: 1px solid #2f6b5e;
+  color: #a8e6da;
 }
 
 .btn {
@@ -251,7 +251,7 @@
   background: var(--brand-orange);
   color: #ffffff;
   border-color: var(--brand-orange);
-  box-shadow: 0 12px 26px -14px rgba(224, 82, 31, 0.8);
+  box-shadow: 0 12px 26px -14px rgba(217, 120, 171, 0.7);
 }
 
 .btnPrimary:hover:not(:disabled) {
@@ -275,7 +275,7 @@
   text-align: center;
   margin: 28px 0 0;
   font-size: 0.8rem;
-  color: rgba(255, 253, 249, 0.55);
+  color: rgba(255, 255, 255, 0.5);
   font-weight: 500;
   letter-spacing: 0.02em;
 }

@@ -95,8 +95,8 @@
 
 .navLinkActive,
 .navLinkActive:hover {
-  background: rgba(224, 82, 31, 0.18);
-  color: #ffb08c;
+  background: rgba(217, 120, 171, 0.16);
+  color: #f0a3c8;
   font-weight: 700;
 }
 
@@ -154,7 +154,7 @@
   gap: 16px;
   height: 72px;
   padding: 0 32px;
-  background: rgba(247, 242, 232, 0.92);
+  background: rgba(20, 20, 23, 0.92);
   backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--line);
 }

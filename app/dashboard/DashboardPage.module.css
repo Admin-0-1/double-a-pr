@@ -52,15 +52,15 @@
 }
 
 .alertError {
-  background: #fef2f2;
-  border: 1px solid #fecaca;
-  color: #991b1b;
+  background: #2a1218;
+  border: 1px solid #6b2a36;
+  color: #f5b5c0;
 }
 
 .alertSuccess {
-  background: #f0fdf4;
-  border: 1px solid #bbf7d0;
-  color: #14532d;
+  background: #0f2a25;
+  border: 1px solid #2f6b5e;
+  color: #a8e6da;
 }
 
 /* ============ Buttons ============ */
@@ -94,9 +94,9 @@
 }
 
 .btnPrimary:hover:not(:disabled) {
-  background: #c04000;
-  border-color: #c04000;
-  box-shadow: 0 8px 20px -10px rgba(217, 72, 0, 0.5);
+  background: var(--btn-hover);
+  border-color: var(--btn-hover);
+  box-shadow: 0 8px 20px -10px rgba(217, 120, 171, 0.5);
 }
 
 .btnSecondary {
@@ -135,13 +135,13 @@
 
 .btnDanger {
   background: var(--paper);
-  color: #b91c1c;
-  border-color: #fca5a5;
+  color: #f5b5c0;
+  border-color: #6b2a36;
 }
 
 .btnDanger:hover:not(:disabled) {
-  background: #fef2f2;
-  border-color: #b91c1c;
+  background: #2a1218;
+  border-color: #d9535e;
 }
 
 .btnSmall {
@@ -170,7 +170,7 @@
 
 .statCard:hover {
   border-color: var(--line-strong);
-  box-shadow: 0 8px 24px -14px rgba(7, 80, 86, 0.18);
+  box-shadow: 0 8px 24px -14px rgba(0, 0, 0, 0.6);
 }
 
 .statIcon {
@@ -385,9 +385,9 @@
 }
 
 .badgePublished {
-  background: #f0fdf4;
-  color: #14532d;
-  border: 1px solid #bbf7d0;
+  background: #0f2a25;
+  color: #a8e6da;
+  border: 1px solid #2f6b5e;
 }
 
 .badgeDraft {
@@ -397,15 +397,15 @@
 }
 
 .badgePending {
-  background: #fef9c3;
-  color: #7a5200;
-  border: 1px solid #fde047;
+  background: #2b2210;
+  color: #f5d27a;
+  border: 1px solid #6b5520;
 }
 
 .badgeRejected {
-  background: #fef2f2;
-  color: #991b1b;
-  border: 1px solid #fecaca;
+  background: #2a1218;
+  color: #f5b5c0;
+  border: 1px solid #6b2a36;
 }
 
 .badgeRoleAdmin {
@@ -650,8 +650,8 @@
 
 /* ============ Danger zone ============ */
 .dangerSection {
-  background: #fffbfb;
-  border: 1px solid #fecaca;
+  background: #1a1013;
+  border: 1px solid #6b2a36;
   border-radius: 16px;
   padding: 28px;
   margin-bottom: 24px;
@@ -665,7 +665,7 @@
   font-family: var(--font-display);
   font-weight: 600;
   font-size: 1.125rem;
-  color: #991b1b;
+  color: #f5b5c0;
   margin: 0 0 6px;
 }
 

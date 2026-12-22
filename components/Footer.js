@@ -38,7 +38,7 @@ export default function Footer() {
       <div className="footer-main">
         <div className="footer-brand">
           <Link href="/" className="footer-logo" aria-label={`${SITE_NAME} home`}>
-            <img src="/logo-light.svg" alt={SITE_NAME} width="42" height="42" />
+            <img src="/logo.svg" alt={SITE_NAME} width="42" height="42" />
             <span>{SITE_NAME}</span>
           </Link>
           <p className="footer-tagline">

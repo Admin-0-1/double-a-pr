@@ -64,7 +64,7 @@ export default function Header() {
     <header className={`header ${scrolled ? 'scrolled' : ''}`} role="banner" ref={menuRef}>
       <div className="header-inner">
         <Link href="/" className="logo" aria-label={`${SITE_NAME} home`}>
-          <img src="/logo.svg" alt={SITE_NAME} width="36" height="36" />
+          <img src="/logo.svg" alt={SITE_NAME} width="42" height="42" />
           <span>{SITE_NAME}</span>
         </Link>
 

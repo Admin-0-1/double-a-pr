@@ -19,7 +19,7 @@
   font-size: clamp(30px, 4.5vw, 44px);
   line-height: 1.08;
   letter-spacing: -0.02em;
-  color: var(--black);
+  color: var(--text);
   margin: 14px 0 12px;
 }
 

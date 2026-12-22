@@ -33,7 +33,7 @@ export const metadata = {
   twitter: { card: 'summary_large_image' },
 }
 
-export const viewport = { themeColor: '#0E211B' }
+export const viewport = { themeColor: '#0B0B0D' }
 
 const schemaJsonLd = {
   '@context': 'https://schema.org',

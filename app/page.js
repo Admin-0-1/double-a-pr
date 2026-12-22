@@ -142,13 +142,7 @@ export default function HomePage() {
             </Link>
           </div>
           <div className="about-mark animate-fade-up delay-5" aria-hidden="true">
-            <svg viewBox="0 0 64 64" fill="none">
-              <path d="M6 52 L21 10 L36 52" stroke="#F7F2E8" strokeWidth="4.5" strokeLinecap="round" strokeLinejoin="round"/>
-              <path d="M12.5 37 H29.5" stroke="#F7F2E8" strokeWidth="4.5" strokeLinecap="round"/>
-              <path d="M29 52 L44 10 L59 52" stroke="#F7F2E8" strokeWidth="4.5" strokeLinecap="round" strokeLinejoin="round"/>
-              <path d="M35.5 37 H52.5" stroke="#F7F2E8" strokeWidth="4.5" strokeLinecap="round"/>
-              <circle cx="61" cy="50" r="4.2" fill="#FF7A45"/>
-            </svg>
+            <img src="/logo.svg" alt="" style={{ width: '70%', height: 'auto', aspectRatio: '1 / 1', objectFit: 'contain', display: 'block', borderRadius: 'var(--radius-lg)' }} />
           </div>
         </div>
       </section>
@@ -232,7 +226,7 @@ export default function HomePage() {
           </div>
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.75rem', justifyContent: 'center', maxWidth: '900px', margin: '0 auto' }}>
             {INDUSTRIES.map((industry) => (
-              <span key={industry} style={{ background: 'var(--bg-teal-light)', color: 'var(--bg-teal)', padding: '0.55rem 1.15rem', borderRadius: '999px', fontWeight: 700, fontSize: '0.9rem' }}>
+              <span key={industry} style={{ background: 'var(--bg-teal-light)', color: '#a8e6da', border: '1px solid #2f5f5a', padding: '0.55rem 1.15rem', borderRadius: '999px', fontWeight: 700, fontSize: '0.9rem' }}>
                 {industry}
               </span>
             ))}
@@ -258,11 +252,11 @@ export default function HomePage() {
             </Link>
           </div>
           <div className="animate-fade-up delay-4" style={{ borderRadius: 'var(--radius-lg)', background: 'rgba(255,253,249,0.06)', border: '1px solid rgba(255,253,249,0.14)', padding: '2.25rem', color: 'var(--text-white)' }}>
-            <span style={{ fontSize: '0.72rem', fontWeight: 800, letterSpacing: '0.16em', textTransform: 'uppercase', color: '#ff9a6d' }}>Our Vision</span>
+            <span style={{ fontSize: '0.72rem', fontWeight: 800, letterSpacing: '0.16em', textTransform: 'uppercase', color: '#f0a3c8' }}>Our Vision</span>
             <p style={{ color: 'var(--text-white)', fontFamily: 'var(--font-display)', fontSize: '1.4rem', lineHeight: 1.4, margin: '0.85rem 0 1.5rem' }}>
               To become a leading African strategic communications consultancy, recognised for helping organisations communicate effectively, build credible brands and strengthen their influence.
             </p>
-            <span style={{ fontSize: '0.72rem', fontWeight: 800, letterSpacing: '0.16em', textTransform: 'uppercase', color: '#ff9a6d' }}>Our Mission</span>
+            <span style={{ fontSize: '0.72rem', fontWeight: 800, letterSpacing: '0.16em', textTransform: 'uppercase', color: '#f0a3c8' }}>Our Mission</span>
             <p style={{ color: 'rgba(255,253,249,0.78)', lineHeight: 1.7, marginTop: '0.75rem' }}>
               To provide thoughtful, practical and effective communication solutions that help organisations build relationships, strengthen their reputation, reach the right audiences and advance their objectives.
             </p>
