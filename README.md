@@ -26,6 +26,18 @@ There is no public sign-up. The admin creates every account from **Admin → Use
 - Set `ADMIN_EMAIL` and `ADMIN_PASSWORD` in Netlify site settings. The default account is `admin@doubleapr.com` / `ChangeMe!2026`; change it before going live.
 - Admins can add users, set passwords and delete users. Authors can write blogs and submit them for review.
 
+## Contact form
+
+Messages submitted from the contact page are saved to the `media_inquiries` table in Supabase and can be read, replied to, marked as read/replied/archived, or deleted from **Admin → Inquiries**.
+
+Email notifications are optional. To email a copy of each inquiry to the site inbox, set these variables:
+
+- `RESEND_API_KEY` — API key from [Resend](https://resend.com)
+- `CONTACT_NOTIFICATION_EMAIL` — inbox that receives notifications (defaults to `doubleapublicrelations@gmail.com`)
+- `CONTACT_FROM_EMAIL` — verified sender (defaults to `Double A Public Relations <onboarding@resend.dev>`; use a sender on a verified domain in production)
+
+Notifications are skipped when `RESEND_API_KEY` is not set; inquiries are still saved to the admin Inquiries page.
+
 ## Local development
 
 ```bash
@@ -46,6 +58,7 @@ npm run dev
    - `SUPABASE_SERVICE_ROLE_KEY`
    - `ADMIN_EMAIL` / `ADMIN_PASSWORD` (optional; defaults are the seeded admin account)
    - `NEXT_PUBLIC_SITE_URL` (e.g. `https://doubleapr.netlify.app`)
+   - `RESEND_API_KEY`, `CONTACT_NOTIFICATION_EMAIL`, `CONTACT_FROM_EMAIL` (optional — contact form email notifications)
 5. Trigger a deploy after adding the variables.
 
 ## Resource optimisations
