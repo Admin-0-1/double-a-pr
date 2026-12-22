@@ -8,8 +8,8 @@ import { SITE_NAME } from '@/lib/site'
 
 const NAV_ITEMS = [
   { href: '/', label: 'Home' },
-  { href: '/about', label: 'About Us' },
-  { href: '/services', label: 'Our Services' },
+  { href: '/about', label: 'About' },
+  { href: '/services', label: 'Services' },
   { href: '/blogs', label: 'Blogs' },
   { href: '/contact', label: 'Contact' },
 ]
