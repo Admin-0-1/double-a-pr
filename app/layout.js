@@ -1,5 +1,6 @@
 import './globals.css'
 import SiteChromeWrapper from '@/components/SiteChromeWrapper'
+import Script from 'next/script'
 import {
   SITE_NAME,
   SITE_TAGLINE,
@@ -67,8 +68,17 @@ export default function RootLayout({ children }) {
         <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,500;1,9..144,600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
       </head>
       <body>
-        <script dangerouslySetInnerHTML={{ __html: themeInit }} />
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schemaJsonLd) }} />
+        <Script
+          id="theme-init"
+          strategy="beforeInteractive"
+          dangerouslySetInnerHTML={{ __html: themeInit }}
+        />
+        <Script
+          id="schema-json-ld"
+          type="application/ld+json"
+          strategy="beforeInteractive"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(schemaJsonLd) }}
+        />
         <SiteChromeWrapper>{children}</SiteChromeWrapper>
       </body>
     </html>
