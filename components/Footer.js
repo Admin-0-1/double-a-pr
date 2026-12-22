@@ -37,7 +37,7 @@ export default function Footer() {
       <div className="footer-main">
         <div className="footer-brand">
           <Link href="/" className="footer-logo" aria-label={`${SITE_NAME} home`}>
-            <img src="/logo.svg" alt={SITE_NAME} width="42" height="42" />
+            <img src="/logo-icon.svg" alt={SITE_NAME} width="42" height="42" />
           </Link>
           <p className="footer-tagline" style={{ marginBottom: '0.4rem' }}>
             <a href={`mailto:${SITE_EMAIL}`} style={{ color: 'rgba(255,253,249,0.82)' }}>{SITE_EMAIL}</a>
