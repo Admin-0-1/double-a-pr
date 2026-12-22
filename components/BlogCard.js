@@ -18,23 +18,24 @@ function Meta({ blog }) {
 export default function BlogCard({ blog, variant = 'card' }) {
   const href = `/blogs/${blog.slug}`
   const showImage = variant === 'lead' || variant === 'card'
-  const src = coverImageUrl(blog.cover_image_url)
+  const hasCover = Boolean(blog.cover_image_url)
+  const src = hasCover ? coverImageUrl(blog.cover_image_url) : null
   const fb = fallbackCoverImage()
   const imgRef = useRef(null)
 
   useEffect(() => {
-    if (!imgRef.current || !fb) return
+    if (!imgRef.current || !fb || !hasCover) return
     const timer = setTimeout(() => {
       if (imgRef.current && !imgRef.current.complete && imgRef.current.src !== fb) {
         imgRef.current.src = fb
       }
     }, 3000)
     return () => clearTimeout(timer)
-  }, [src, fb])
+  }, [src, fb, hasCover])
 
   return (
     <article className={`${styles.card} ${styles[variant]}`}>
-      {showImage && src && (
+      {showImage && hasCover && src && (
         <Link href={href} className={styles.cardMedia} tabIndex={-1} aria-hidden="true">
           <img ref={imgRef} src={src} alt={blog.title} loading={variant === 'lead' ? 'eager' : 'lazy'} referrerPolicy="no-referrer" onError={(e) => { if (fb && e.target.src !== fb) e.target.src = fb }} />
         </Link>
