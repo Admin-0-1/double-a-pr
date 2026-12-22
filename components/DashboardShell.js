@@ -1,6 +1,6 @@
 'use client'
 
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import styles from './DashboardShell.module.css'
@@ -44,7 +44,26 @@ function pageTitle(pathname) {
 
 export default function DashboardShell({ profile, children, pathname: initialPathname }) {
   const [navOpen, setNavOpen] = useState(false)
+  const [unreadCount, setUnreadCount] = useState(0)
   const pathname = usePathname() || initialPathname || ''
+
+  useEffect(() => {
+    async function fetchUnreadCount() {
+      try {
+        const res = await fetch('/api/admin/inquiries/unread-count', { cache: 'no-store' })
+        if (res.ok) {
+          const data = await res.json()
+          setUnreadCount(data.count || 0)
+        }
+      } catch {
+        // Silently fail, badge will show 0
+      }
+    }
+
+    fetchUnreadCount()
+    const interval = setInterval(fetchUnreadCount, 30000) // Poll every 30s
+    return () => clearInterval(interval)
+  }, [])
 
   return (
     <div className={styles.shell}>
@@ -76,17 +95,21 @@ export default function DashboardShell({ profile, children, pathname: initialPat
           {profile.role === 'admin' && (
             <div className={styles.navSection}>
               <span className={styles.navSectionLabel}>Admin</span>
-              {ADMIN_ITEMS.map((item) => (
-                <Link
-                  key={item.href}
-                  href={item.href}
-                  className={`${styles.navLink} ${isActive(pathname, item.href) ? styles.navLinkActive : ''}`}
-                  onClick={() => setNavOpen(false)}
-                >
-                  {getNavIcon(item.icon)}
-                  <span>{item.label}</span>
-                </Link>
-              ))}
+              {ADMIN_ITEMS.map((item) => {
+                const showBadge = item.href === '/admin/inquiries' && unreadCount > 0
+                return (
+                  <Link
+                    key={item.href}
+                    href={item.href}
+                    className={`${styles.navLink} ${isActive(pathname, item.href) ? styles.navLinkActive : ''}`}
+                    onClick={() => setNavOpen(false)}
+                  >
+                    {getNavIcon(item.icon)}
+                    <span>{item.label}</span>
+                    {showBadge && <span className={styles.navBadge}>{unreadCount > 99 ? '99+' : unreadCount}</span>}
+                  </Link>
+                )
+              })}
             </div>
           )}
 
