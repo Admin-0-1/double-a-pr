@@ -17,7 +17,7 @@ import MostRead from '@/components/MostRead'
 import CoverImage from '@/components/CoverImage'
 import styles from '@/app/blog.module.css'
 
-export const revalidate = 300
+export const revalidate = 3600
 
 export async function generateMetadata({ params }) {
   const { slug } = await params

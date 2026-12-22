@@ -4,7 +4,7 @@ import { sectionSeo, siteUrl, absUrl, fallbackCoverImage } from '@/lib/site'
 import BlogCard from '@/components/BlogCard'
 import styles from '@/app/page.module.css'
 
-export const revalidate = 3600
+export const revalidate = 86400
 
 export async function generateMetadata() {
   const items = await getLatest({ limit: 1 })

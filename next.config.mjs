@@ -18,6 +18,10 @@ const nextConfig = {
         protocol: 'https',
         hostname: '*.cloudflare.com',
       },
+      {
+        protocol: 'https',
+        hostname: 'pqmgiuxbcmsvahnyngzw.supabase.co',
+      },
     ],
     formats: ['image/avif', 'image/webp'],
     deviceSizes: [640, 750, 828, 1080, 1200, 1920, 2048, 3840],
@@ -39,6 +43,32 @@ const nextConfig = {
       { source: '/portfolio', destination: '/services', permanent: true },
       { source: '/portfolio/:path*', destination: '/services', permanent: true },
       { source: '/clients', destination: '/about', permanent: true },
+    ]
+  },
+
+  // Cache-Control headers for aggressive CDN caching on Netlify Edge.
+  // Public pages: 1h browser cache, 24h stale-while-revalidate.
+  // Static assets: 1 year immutable.
+  async headers() {
+    return [
+      {
+        source: '/:path*',
+        headers: [
+          { key: 'Cache-Control', value: 'public, max-age=3600, stale-while-revalidate=86400' },
+        ],
+      },
+      {
+        source: '/_next/static/:path*',
+        headers: [
+          { key: 'Cache-Control', value: 'public, max-age=31536000, immutable' },
+        ],
+      },
+      {
+        source: '/:path*.(jpg|jpeg|png|webp|avif|svg|ico|woff|woff2)',
+        headers: [
+          { key: 'Cache-Control', value: 'public, max-age=31536000, immutable' },
+        ],
+      },
     ]
   },
 

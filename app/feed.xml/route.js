@@ -1,7 +1,7 @@
 import { getLatest } from '@/lib/blogs'
 import { siteUrl, absUrl } from '@/lib/site'
 
-export const revalidate = 3600
+export const revalidate = 86400
 export const dynamic = 'force-dynamic'
 
 export async function GET() {

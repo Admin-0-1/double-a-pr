@@ -1,7 +1,7 @@
 import { getLatest, getClients, getMediaCoverage } from '@/lib/blogs'
 import { siteUrl } from '@/lib/site'
 
-export const revalidate = 3600
+export const revalidate = 86400
 export const dynamic = 'force-dynamic'
 
 export default async function sitemap() {

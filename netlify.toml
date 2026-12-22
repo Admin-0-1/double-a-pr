@@ -1,30 +1,117 @@
+# Netlify configuration for Double A Public Relations
+# Optimized for egress reduction on Supabase Free Plan
+
 [build]
   command = "npm run build"
+  publish = ".next"
 
+# Node version
 [build.environment]
-  NODE_VERSION = "22"
+  NODE_VERSION = "20"
+
+# Cache-Control headers for Netlify Edge
+# These complement next.config.mjs headers() and provide defense-in-depth
 
 [[headers]]
+  # All HTML pages: 1h browser cache, 24h stale-while-revalidate
+  for = "/*"
+  [headers.values]
+    Cache-Control = "public, max-age=3600, stale-while-revalidate=86400"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+
+[[headers]]
+  # Next.js static assets: 1 year immutable
   for = "/_next/static/*"
   [headers.values]
     Cache-Control = "public, max-age=31536000, immutable"
 
 [[headers]]
-  for = "/logo.*"
+  # Public images and fonts: 1 year immutable
+  for = "/*.jpg"
   [headers.values]
     Cache-Control = "public, max-age=31536000, immutable"
 
 [[headers]]
-  for = "/favicon.ico"
-  [headers.values]
-    Cache-Control = "public, max-age=604800"
-
-[[headers]]
-  for = "/images/*"
+  for = "/*.jpeg"
   [headers.values]
     Cache-Control = "public, max-age=31536000, immutable"
 
 [[headers]]
-  for = "/api/*"
+  for = "/*.png"
   [headers.values]
-    Cache-Control = "public, max-age=60, s-maxage=60, must-revalidate"
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/*.webp"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/*.avif"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/*.svg"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/*.ico"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/*.woff"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/*.woff2"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+# Security headers
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options = "DENY"
+    X-XSS-Protection = "1; mode=block"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=()"
+
+# Compress responses (Netlify does this automatically, but explicit is fine)
+[functions]
+  node_bundler = "esbuild"
+  included_files = ["**/*"]
+
+# Redirects handled by Next.js, but keep for defense-in-depth
+[[redirects]]
+  from = "/press-releases"
+  to = "/blogs"
+  status = 301
+
+[[redirects]]
+  from = "/press-releases/*"
+  to = "/blogs/:splat"
+  status = 301
+
+[[redirects]]
+  from = "/category/press-release"
+  to = "/category/blog"
+  status = 301
+
+[[redirects]]
+  from = "/portfolio"
+  to = "/services"
+  status = 301
+
+[[redirects]]
+  from = "/portfolio/*"
+  to = "/services/:splat"
+  status = 301
+
+[[redirects]]
+  from = "/clients"
+  to = "/about"
+  status = 301
