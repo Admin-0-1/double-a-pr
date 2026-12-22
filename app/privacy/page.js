@@ -1,9 +1,12 @@
+import { getSiteContact } from '@/lib/site'
+
 export const metadata = {
   title: 'Privacy Policy — Double A Public Relations',
   description: 'How Double A Public Relations handles information submitted through this website.',
 }
 
-export default function PrivacyPage() {
+export default async function PrivacyPage() {
+  const contact = await getSiteContact()
   return (
     <>
       <section className="page-hero">
@@ -18,7 +21,7 @@ export default function PrivacyPage() {
           <div style={{ maxWidth: '760px', margin: '0 auto', display: 'grid', gap: '1.25rem' }}>
             <p>Double A Public Relations collects the name, email address, and message you submit through our contact form so we can respond to your inquiry.</p>
             <p>We use this information only to reply to you and manage our client and media relationships. We do not sell your information.</p>
-            <p>To request access to or deletion of your information, email <a href="mailto:doubleapublicrelations@gmail.com" style={{ color: 'var(--brand)', fontWeight: 600 }}>doubleapublicrelations@gmail.com</a>.</p>
+            <p>To request access to or deletion of your information, email <a href={`mailto:${contact.email}`} style={{ color: 'var(--brand)', fontWeight: 600 }}>{contact.email}</a>.</p>
           </div>
         </div>
       </section>
