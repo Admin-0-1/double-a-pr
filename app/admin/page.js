@@ -1,5 +1,5 @@
 import { requireAdmin } from '@/lib/auth'
-import { dbAll, dbGet } from '@/lib/db'
+import { getSupabaseAdmin, throwIfSupabaseError } from '@/lib/db'
 import BlogsTable from '@/components/BlogsTable'
 import styles from '@/app/dashboard/DashboardPage.module.css'
 
@@ -9,21 +9,30 @@ export default async function AdminOverviewPage({ searchParams }) {
   await requireAdmin('/admin')
   const sp = await searchParams
 
-  const [totalRow, publishedRow, pendingRow, draftRow, pending] = await Promise.all([
-    dbGet('SELECT COUNT(*) AS n FROM blogs'),
-    dbGet("SELECT COUNT(*) AS n FROM blogs WHERE status = 'published'"),
-    dbGet("SELECT COUNT(*) AS n FROM blogs WHERE status = 'pending'"),
-    dbGet("SELECT COUNT(*) AS n FROM blogs WHERE status = 'draft'"),
-    dbAll(
-      `SELECT id, author_id, title, slug, author_name, category, status, is_featured, is_breaking, created_at, updated_at
-       FROM blogs WHERE status = 'pending' ORDER BY updated_at DESC LIMIT 8`
-    ),
+  const supabase = getSupabaseAdmin()
+  const [totalRes, publishedRes, pendingCountRes, draftRes, pendingRes] = await Promise.all([
+    supabase.from('blogs').select('*', { count: 'exact', head: true }),
+    supabase.from('blogs').select('*', { count: 'exact', head: true }).eq('status', 'published'),
+    supabase.from('blogs').select('*', { count: 'exact', head: true }).eq('status', 'pending'),
+    supabase.from('blogs').select('*', { count: 'exact', head: true }).eq('status', 'draft'),
+    supabase
+      .from('blogs')
+      .select(
+        'id, author_id, title, slug, author_name, category, status, is_featured, is_breaking, created_at, updated_at'
+      )
+      .eq('status', 'pending')
+      .order('updated_at', { ascending: false })
+      .limit(8),
   ])
+  for (const result of [totalRes, publishedRes, pendingCountRes, draftRes, pendingRes]) {
+    throwIfSupabaseError(result.error, 'Could not load admin overview')
+  }
 
-  const total = totalRow?.n ?? 0
-  const published = publishedRow?.n ?? 0
-  const pendingCount = pendingRow?.n ?? 0
-  const drafts = draftRow?.n ?? 0
+  const total = totalRes.count ?? 0
+  const published = publishedRes.count ?? 0
+  const pendingCount = pendingCountRes.count ?? 0
+  const drafts = draftRes.count ?? 0
+  const pending = pendingRes.data || []
 
   const errorMsg = sp.error ? String(sp.error).slice(0, 300) : null
   const okMsg = sp.ok ? String(sp.ok).slice(0, 300) : null

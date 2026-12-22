@@ -1,5 +1,5 @@
 import { requireAdmin } from '@/lib/auth'
-import { dbAll } from '@/lib/db'
+import { getSupabaseAdmin, throwIfSupabaseError } from '@/lib/db'
 import { createUserAction, deleteUserAction, setUserPasswordAction } from '@/app/admin/actions'
 import { formatDate } from '@/lib/site'
 import styles from '@/app/dashboard/DashboardPage.module.css'
@@ -14,9 +14,11 @@ export default async function AdminUsersPage({ searchParams }) {
   const errorMsg = sp.error ? String(sp.error).slice(0, 300) : null
   const okMsg = sp.ok ? String(sp.ok).slice(0, 300) : null
 
-  const users = await dbAll(
-    'SELECT id, email, full_name, role, created_at FROM users ORDER BY created_at ASC'
-  )
+  const { data: users, error } = await getSupabaseAdmin()
+    .from('users')
+    .select('id, email, full_name, role, created_at')
+    .order('created_at', { ascending: true })
+  throwIfSupabaseError(error, 'Could not load users')
 
   return (
     <div className={styles.container}>

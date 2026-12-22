@@ -1,12 +1,5 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  // The embedded database uses sql.js (WebAssembly) and Netlify Blobs.
-  // Keep them as native server dependencies so the wasm binary is loaded at runtime.
-  serverExternalPackages: ['sql.js', '@netlify/blobs'],
-  outputFileTracingIncludes: {
-    '/*': ['./node_modules/sql.js/dist/sql-wasm.wasm'],
-  },
-
   // ISR-friendly caching: public pages use per-route `revalidate`; auth areas
   // use `force-dynamic`. cacheComponents=false keeps the build compatible with
   // the SSR patterns used below.

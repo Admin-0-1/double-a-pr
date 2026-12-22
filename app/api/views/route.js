@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server'
-import { dbRun } from '@/lib/db'
+import { getSupabaseAdmin, throwIfSupabaseError } from '@/lib/db'
 
 export const dynamic = 'force-dynamic'
 
@@ -8,10 +8,8 @@ export async function POST(request) {
     const body = await request.json()
     const slug = typeof body?.slug === 'string' ? body.slug : ''
     if (slug) {
-      await dbRun(
-        "UPDATE blogs SET views = views + 1 WHERE slug = ? AND status = 'published'",
-        [slug]
-      )
+      const { error } = await getSupabaseAdmin().rpc('increment_blog_views', { p_slug: slug })
+      throwIfSupabaseError(error, 'Could not increment blog views')
     }
   } catch {
     // best effort only

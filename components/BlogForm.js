@@ -19,6 +19,7 @@ export default function BlogForm({ mode, action, blog = null, isAdmin = false })
 
   return (
     <form action={formAction}>
+      {blog?.id && <input type="hidden" name="id" value={blog.id} />}
       {state?.error && (
         <div className="alert alertError" role="alert">{state.error}</div>
       )}

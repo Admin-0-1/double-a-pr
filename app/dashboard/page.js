@@ -1,7 +1,7 @@
 import Link from 'next/link'
 import { requireUser } from '@/lib/auth'
 import { listBlogs } from '@/lib/blogs'
-import { dbGet } from '@/lib/db'
+import { getSupabaseAdmin, throwIfSupabaseError } from '@/lib/db'
 import { relativeTime } from '@/lib/site'
 import styles from './DashboardPage.module.css'
 
@@ -13,14 +13,16 @@ export default async function DashboardPage() {
   let teamCount = 1
 
   try {
-    const [blogRows, teamRow] = await Promise.all([
+    const supabase = getSupabaseAdmin()
+    const [blogRows, teamResult] = await Promise.all([
       listBlogs({ profile, limit: 8 }),
-      dbGet('SELECT COUNT(*) AS n FROM users'),
+      supabase.from('users').select('*', { count: 'exact', head: true }),
     ])
+    throwIfSupabaseError(teamResult.error, 'Could not count users')
     blogs = blogRows
-    teamCount = teamRow?.n || 1
+    teamCount = teamResult.count || 1
   } catch {
-    // Keep the dashboard usable if the embedded datastore is temporarily unavailable.
+    // Keep the dashboard usable if the database is temporarily unavailable.
   }
 
   return (
