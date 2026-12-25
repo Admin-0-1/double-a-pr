@@ -98,7 +98,7 @@
   display: inline-flex;
   align-items: center;
   background: var(--brand);
-  color: #fff;
+  color: var(--on-brand);
   padding: 12px 22px;
   border-radius: 6px;
   font-weight: 600;
@@ -113,7 +113,7 @@
   border: 1px solid var(--line);
   border-radius: 10px;
   background: var(--brand);
-  color: #fff;
+  color: var(--on-brand);
   padding: 36px 24px;
   text-align: center;
 }
@@ -125,7 +125,7 @@
 }
 .ctaBox p {
   margin: 0 0 20px;
-  color: rgba(255,255,255,0.9);
+  color: var(--on-brand);
   font-size: 16px;
   line-height: 1.5;
 }
@@ -133,7 +133,7 @@
   display: inline-flex;
   align-items: center;
   background: #fff;
-  color: var(--brand);
+  color: var(--bg-navy);
   padding: 11px 24px;
   border-radius: 6px;
   font-weight: 700;

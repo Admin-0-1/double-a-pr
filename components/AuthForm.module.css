@@ -249,7 +249,7 @@
 
 .btnPrimary {
   background: var(--brand-orange);
-  color: #ffffff;
+  color: var(--on-accent);
   border-color: var(--brand-orange);
   box-shadow: 0 12px 26px -14px rgba(217, 120, 171, 0.7);
 }

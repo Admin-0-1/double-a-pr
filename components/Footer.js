@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import PalettePicker from './PalettePicker'
 
 const FOOTER_NAV = {
   company: [
@@ -99,6 +100,7 @@ export default function Footer({ contact, socials, tagline = 'Strategic Communic
           <Link href="/privacy">Privacy Policy</Link>
           <Link href="/terms">Terms &amp; Conditions</Link>
         </div>
+        <PalettePicker />
       </div>
     </footer>
   )

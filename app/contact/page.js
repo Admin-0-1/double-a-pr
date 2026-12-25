@@ -88,18 +88,6 @@ export default async function ContactPage() {
         </div>
       </section>
 
-      <section className="cta-section section" aria-labelledby="cta-title">
-        <div className="cta-inner">
-          <h2 id="cta-title" className="cta-title animate-fade-up">Let&apos;s Build Something Impactful</h2>
-          <p className="cta-desc animate-fade-up delay-1">
-            Let&apos;s put your work, your ideas and your story in front of the people who need to hear them.
-          </p>
-          <div className="cta-actions animate-fade-up delay-2">
-            <a href={`mailto:${contact.email}`} className="btn btn-white">{contact.email}</a>
-            <a href={contact.phoneHref} className="btn btn-outline-white">{contact.phone}</a>
-          </div>
-        </div>
-      </section>
     </>
   )
 }

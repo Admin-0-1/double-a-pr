@@ -273,7 +273,7 @@ export default async function HomePage() {
           </div>
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.75rem', justifyContent: 'center', maxWidth: '900px', margin: '0 auto' }}>
             {INDUSTRIES.map((industry) => (
-              <span key={industry} style={{ background: 'var(--bg-teal-light)', color: '#a8e6da', border: '1px solid #2f5f5a', padding: '0.55rem 1.15rem', borderRadius: '999px', fontWeight: 700, fontSize: '0.9rem' }}>
+              <span key={industry} style={{ background: 'var(--bg-teal-light)', color: 'var(--brand)', border: '1px solid var(--line-strong)', padding: '0.55rem 1.15rem', borderRadius: '999px', fontWeight: 700, fontSize: '0.9rem' }}>
                 {industry}
               </span>
             ))}
@@ -300,11 +300,11 @@ export default async function HomePage() {
           </div>
           <div className="animate-fade-up delay-4" style={{ borderRadius: 'var(--radius-lg)', background: 'rgba(255,253,249,0.06)', border: '1px solid rgba(255,253,249,0.14)', padding: '2.25rem', color: 'var(--text-white)' }}>
             <span style={{ fontSize: '0.72rem', fontWeight: 800, letterSpacing: '0.16em', textTransform: 'uppercase', color: '#f0a3c8' }}>Our Vision</span>
-            <p style={{ color: 'var(--text-white)', fontFamily: 'var(--font-display)', fontSize: '1.4rem', lineHeight: 1.4, margin: '0.85rem 0 1.5rem' }}>
+            <p style={{ color: 'rgba(255,253,249,0.78)', fontFamily: 'var(--font-display)', fontSize: '1.2rem', lineHeight: 1.5, margin: '0.85rem 0 1.5rem' }}>
               To become a leading African strategic communications consultancy, recognised for helping organisations communicate effectively, build credible brands and strengthen their influence.
             </p>
             <span style={{ fontSize: '0.72rem', fontWeight: 800, letterSpacing: '0.16em', textTransform: 'uppercase', color: '#f0a3c8' }}>Our Mission</span>
-            <p style={{ color: 'rgba(255,253,249,0.78)', lineHeight: 1.7, marginTop: '0.75rem' }}>
+            <p style={{ color: 'rgba(255,253,249,0.78)', fontSize: '1.2rem', lineHeight: 1.5, marginTop: '0.75rem' }}>
               To provide thoughtful, practical and effective communication solutions that help organisations build relationships, strengthen their reputation, reach the right audiences and advance their objectives.
             </p>
           </div>
@@ -322,7 +322,7 @@ export default async function HomePage() {
             <Link href="/contact" className="btn btn-white">Let&apos;s Talk</Link>
             <Link href="/services" className="btn btn-outline-white">Our Services</Link>
           </div>
-          <p className="animate-fade-up delay-3" style={{ marginTop: '1.75rem', color: 'rgba(255,253,249,0.9)', fontSize: '0.9375rem' }}>
+          <p className="animate-fade-up delay-3" style={{ marginTop: '1.75rem', color: 'var(--on-brand)', fontSize: '0.9375rem' }}>
             <a href={`mailto:${contact.email}`} style={{ textDecoration: 'underline' }}>{contact.email}</a>
             {' · '}
             <a href={contact.phoneHref} style={{ textDecoration: 'underline' }}>{contact.phone}</a>

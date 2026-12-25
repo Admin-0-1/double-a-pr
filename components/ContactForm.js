@@ -40,10 +40,6 @@ export default function ContactForm() {
       <button className="btn btnPrimary" type="submit" disabled={pending}>
         {pending ? 'Sending…' : 'Send message'}
       </button>
-
-      <p style={{ marginTop: 14, fontSize: 13, color: 'var(--muted)' }}>
-        Or email us directly: <a href="mailto:doubleapublicrelations@gmail.com" style={{ color: 'var(--brand-2)', fontWeight: 600 }}>doubleapublicrelations@gmail.com</a>
-      </p>
     </form>
   )
 }

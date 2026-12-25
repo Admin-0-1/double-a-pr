@@ -1,5 +1,6 @@
 import './globals.css'
 import SiteChromeWrapper from '@/components/SiteChromeWrapper'
+import FloatingPalette from '@/components/FloatingPalette'
 import {
   SITE_NAME,
   SITE_TAGLINE,
@@ -58,14 +59,17 @@ const schemaJsonLd = {
 
 const themeInit = `(function(){try{var t=localStorage.getItem('theme');if(t==='dark')document.documentElement.dataset.theme='dark'}catch(e){}})()`
 
+const paletteInit = `(function(){try{var p=localStorage.getItem('aapr-palette');if(p)document.documentElement.dataset.palette=p}catch(e){}})()`
+
 export default function RootLayout({ children }) {
   return (
-    <html lang="en-KE" data-theme="light" suppressHydrationWarning>
+    <html lang="en-KE" data-theme="light" data-palette="ember" suppressHydrationWarning>
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,500;1,9..144,600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
         <script dangerouslySetInnerHTML={{ __html: themeInit }} />
+        <script dangerouslySetInnerHTML={{ __html: paletteInit }} />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(schemaJsonLd) }}
@@ -73,6 +77,7 @@ export default function RootLayout({ children }) {
       </head>
       <body>
         <SiteChromeWrapper>{children}</SiteChromeWrapper>
+        <FloatingPalette />
       </body>
     </html>
   )

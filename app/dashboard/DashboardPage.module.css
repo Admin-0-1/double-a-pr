@@ -89,7 +89,7 @@
 
 .btnPrimary {
   background: var(--brand-orange);
-  color: var(--text-white);
+  color: var(--on-accent);
   border-color: var(--brand-orange);
 }
 
@@ -135,13 +135,13 @@
 
 .btnDanger {
   background: var(--paper);
-  color: #f5b5c0;
-  border-color: #6b2a36;
+  color: var(--brand-orange);
+  border-color: var(--line-strong);
 }
 
 .btnDanger:hover:not(:disabled) {
-  background: #2a1218;
-  border-color: #d9535e;
+  background: var(--bg-alt);
+  border-color: var(--brand-orange);
 }
 
 .btnSmall {
@@ -410,7 +410,7 @@
 
 .badgeRoleAdmin {
   background: var(--brand);
-  color: var(--text-white);
+  color: var(--on-brand);
   border: 1px solid var(--brand);
 }
 
