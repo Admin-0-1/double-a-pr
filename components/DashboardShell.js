@@ -63,14 +63,16 @@ export default function DashboardShell({ profile, children, pathname: initialPat
     fetchUnreadCount()
     const interval = setInterval(fetchUnreadCount, 30000) // Poll every 30s
     return () => clearInterval(interval)
-  }, [])
+  }, [pathname])
 
   return (
     <div className={styles.shell}>
       <aside className={`${styles.sidebar} ${navOpen ? styles.open : ''}`} aria-label="Dashboard navigation">
         <div className={styles.brand}>
           <Link href="/dashboard" className={styles.logoLink} aria-label="Double A PR Dashboard">
-            <img src="/logo.svg" alt="" width="36" height="36" style={{ borderRadius: 10, flexShrink: 0 }} />
+            <span className="logo-mark" aria-hidden="true">
+              <img src="/logo-mark.png" alt="" width="42" height="42" />
+            </span>
             <span>Double A PR</span>
           </Link>
           <div className={styles.brandTag}>Dashboard · {profile.role}</div>

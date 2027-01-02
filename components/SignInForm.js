@@ -27,7 +27,9 @@ export default function SignInForm({ next }) {
       <div className={styles.card}>
         <div className={styles.header}>
           <div className={styles.logo}>
-            <img src="/logo.svg" alt="" width="42" height="42" style={{ borderRadius: 10 }} />
+            <span className="logo-mark large" aria-hidden="true">
+              <img src="/logo-mark.png" alt="" width="52" height="52" />
+            </span>
             <span>Double A PR</span>
           </div>
           <h1 className={styles.title}>Welcome back</h1>

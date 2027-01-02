@@ -78,7 +78,7 @@ export default function AboutPage() {
               </p>
             </div>
             <div className="about-mark animate-fade-up delay-5" aria-hidden="true">
-              <img src="/logo.svg" alt="" style={{ width: '70%', height: 'auto', aspectRatio: '1 / 1', objectFit: 'contain', display: 'block', borderRadius: 'var(--radius-lg)' }} />
+              <img src="/Double A logo.png" alt="" style={{ width: '70%', height: 'auto', aspectRatio: '1 / 1', objectFit: 'contain', display: 'block', borderRadius: 'var(--radius-lg)' }} />
             </div>
           </div>
         </div>

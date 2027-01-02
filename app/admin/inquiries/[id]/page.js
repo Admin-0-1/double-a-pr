@@ -1,9 +1,10 @@
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { requireAdmin } from '@/lib/auth'
-import { getInquiryById } from '@/lib/inquiries'
+import { getInquiryById, updateInquiryStatus } from '@/lib/inquiries'
 import { updateInquiryStatusAction } from '@/app/admin/inquiries/actions'
 import DeleteInquiryForm from '@/components/DeleteInquiryForm'
+import InquiryReplyLink from '@/components/InquiryReplyLink'
 import styles from '@/app/dashboard/DashboardPage.module.css'
 import pageStyles from '../Inquiries.module.css'
 
@@ -34,8 +35,14 @@ export default async function AdminInquiryPage({ params, searchParams }) {
   const errorMsg = sp.error ? String(sp.error).slice(0, 300) : null
   const okMsg = sp.ok ? String(sp.ok).slice(0, 300) : null
 
-  const inquiry = await getInquiryById(id)
+  let inquiry = await getInquiryById(id)
   if (!inquiry) notFound()
+
+  // Automatically mark unread inquiries as read when opened
+  if (inquiry.status === 'new') {
+    await updateInquiryStatus(id, 'read')
+    inquiry = { ...inquiry, status: 'read' }
+  }
 
   return (
     <div className={`${styles.container} ${styles.containerNarrow}`}>
@@ -48,12 +55,15 @@ export default async function AdminInquiryPage({ params, searchParams }) {
           <Link href="/admin/inquiries" className={`${styles.btn} ${styles.btnSecondary} ${styles.btnSmall}`}>
             All inquiries
           </Link>
-          <a
-            href={`mailto:${inquiry.email}?subject=${encodeURIComponent(`Re: ${inquiry.subject}`)}`}
+          <InquiryReplyLink
+            id={inquiry.id}
+            email={inquiry.email}
+            subject={inquiry.subject}
+            currentStatus={inquiry.status}
             className={`${styles.btn} ${styles.btnPrimary} ${styles.btnSmall}`}
           >
             Reply by email
-          </a>
+          </InquiryReplyLink>
         </div>
       </header>
 
@@ -85,7 +95,9 @@ export default async function AdminInquiryPage({ params, searchParams }) {
 
       <section className={styles.section} aria-labelledby="inquiry-status-title">
         <h2 id="inquiry-status-title" className={styles.sectionTitle}>Update status</h2>
-        <p className={styles.sectionDesc}>Keep track of whether this inquiry has been read and answered.</p>
+        <p className={styles.sectionDesc}>
+          Status updates automatically to <strong>Read</strong> when you open an inquiry and <strong>Replied</strong> when you click Reply. You can override it here if needed.
+        </p>
         <form action={updateInquiryStatusAction} className={pageStyles.statusForm}>
           <input type="hidden" name="id" value={inquiry.id} />
           <label className="field" style={{ marginBottom: 0 }}>

@@ -42,7 +42,7 @@ const schemaJsonLd = {
       '@type': 'Organization',
       name: SITE_NAME,
       url: siteUrl(),
-      logo: { '@type': 'ImageObject', url: `${siteUrl()}/logo.svg` },
+      logo: { '@type': 'ImageObject', url: `${siteUrl()}/Double A logo.png` },
       description: 'Boutique strategic communications and public relations consultancy in Nairobi, Kenya.',
       email: FALLBACK_EMAIL,
       telephone: '+254726134512',

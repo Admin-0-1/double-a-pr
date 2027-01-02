@@ -81,7 +81,7 @@ export default async function BlogPage({ params }) {
       '@type': 'Organization',
       name: 'Double A Public Relations',
       url: siteUrl(),
-      logo: { '@type': 'ImageObject', url: `${siteUrl()}/logo.svg` },
+      logo: { '@type': 'ImageObject', url: `${siteUrl()}/Double A logo.png` },
     },
     mainEntityOfPage: `${siteUrl()}/blogs/${blog.slug}`,
     ...(image ? { image: [image] } : {}),

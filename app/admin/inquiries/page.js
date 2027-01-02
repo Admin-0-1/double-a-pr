@@ -2,6 +2,7 @@ import Link from 'next/link'
 import { requireAdmin } from '@/lib/auth'
 import { listInquiries } from '@/lib/inquiries'
 import DeleteInquiryForm from '@/components/DeleteInquiryForm'
+import InquiryReplyLink from '@/components/InquiryReplyLink'
 import styles from '@/app/dashboard/DashboardPage.module.css'
 
 export const dynamic = 'force-dynamic'
@@ -112,12 +113,15 @@ export default async function AdminInquiriesPage({ searchParams }) {
                           >
                             View
                           </Link>
-                          <a
-                            href={`mailto:${inquiry.email}?subject=${encodeURIComponent(`Re: ${inquiry.subject}`)}`}
+                          <InquiryReplyLink
+                            id={inquiry.id}
+                            email={inquiry.email}
+                            subject={inquiry.subject}
+                            currentStatus={inquiry.status}
                             className={`${styles.btn} ${styles.btnSecondary} ${styles.btnSmall}`}
                           >
                             Reply
-                          </a>
+                          </InquiryReplyLink>
                           <DeleteInquiryForm
                             id={inquiry.id}
                             className={`${styles.btn} ${styles.btnDanger} ${styles.btnSmall}`}

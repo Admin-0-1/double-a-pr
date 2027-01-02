@@ -53,7 +53,9 @@ export default function Footer({ contact, socials, tagline = 'Strategic Communic
       <div className="footer-main">
         <div className="footer-brand">
           <Link href="/" className="footer-logo" aria-label={`${contact?.name || 'Double A Public Relations'} home`}>
-            <img src="/logo-icon.svg" alt={contact?.name || 'Double A Public Relations'} width="42" height="42" />
+            <span className="logo-mark large" aria-hidden="true">
+              <img src="/logo-mark.png" alt="" width="56" height="56" />
+            </span>
             <span>{contact?.name || 'Double A Public Relations'}</span>
           </Link>
           <p className="footer-tagline">
